@@ -1,0 +1,13 @@
+data/
+data_smoke/
+results_smoke/
+results/features/
+results/robustness/passes_robust.jsonl
+results/robustness/clip_robust.npz
+results/clip/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+*.part
+*.egg-info/

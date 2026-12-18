@@ -1,0 +1,90 @@
+# Default configuration. Override any key from the command line, e.g.
+#   python scripts/run_passes.py --set batch_size=4 questions.max_images=50
+#
+# Paths are relative to the repository root unless absolute. On Colab, point
+# data_dir to local disk (fast) and work_dir to Google Drive (survives disconnects).
+
+data_dir: data
+work_dir: results
+
+model_id: llava-hf/llava-1.5-7b-hf
+clip_id: openai/clip-vit-large-patch14-336
+dtype: float16
+# "pad" pads the photo to a square before resizing (LLaVA-1.5 training setting).
+# "crop" is the center crop of the official POPE script. Photos taken by blind
+# users are often off-center, so the main runs use "pad".
+image_mode: pad
+batch_size: 8
+
+images:
+  # auto: try to pull only the needed files out of the remote zip, fall back to
+  # downloading the whole archive. remote / full force one of the two.
+  fetch: auto
+  threads: 8
+
+questions:
+  seed: 0
+  max_pos_per_image: 3
+  neg_types: [random, popular, adversarial]
+  max_images: null          # null = every VizWiz-FewShot image that has quality labels
+
+splits:
+  seeds: [0, 1, 2]
+  fractions: {train: 0.5, dev: 0.15, test: 0.35}
+
+quality:
+  vote_threshold: 2         # a flaw counts if at least 2 of the 5 workers chose it
+  extra_train_images: 3000  # extra VizWiz images (not in FewShot) for the quality estimator
+  folds: 5
+
+vcd:
+  alpha: 1.0
+  beta: 0.1
+  noise_steps: [500, 999]
+  noise_seed: 1
+  repeat_seeds: [2, 3]      # extra noise seeds, test split only
+
+probes:                     # perturbation probes in the style of HalluPrism
+  blur_sigma: 15
+  crop_frac: 0.5
+  brightness: 0.3
+  noise_sigma: 25
+
+# forward passes per question in the main run (each is one LLaVA prefill)
+passes: [clean, guided, blank, n500, n999, gn500]
+# perturbation probes, test split only (HalluPrism-style baseline)
+probe_passes: [clean, p_blur, p_crop, p_bright, p_noise, blank]
+
+prompts:
+  base: "Is there {article} {obj} in the image?"
+  abstain_clause: " If you cannot tell from the image, answer unknown."
+  suffix: " Please answer this question with one word."
+  leading: "My {obj} should be right here. Is there {article} {obj} in the image?"
+
+# Cost of each wrong answer in the three use scenarios.
+costs:
+  find:   {false_yes: 1.0, false_no: 0.5}   # "is my item here?": a false yes sends the user away without it
+  hazard: {false_yes: 0.5, false_no: 1.0}   # "is there an obstacle?": a false no is the dangerous error
+  equal:  {false_yes: 1.0, false_no: 1.0}
+retake_costs: [0.02, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5]
+main_retake_cost: 0.2
+
+decision:
+  C_grid: [0.01, 0.03, 0.1, 0.3, 1.0, 3.0]
+  cv_folds: 5
+
+robustness:
+  n_images: 300
+  passes: [clean, guided, n500]
+  blur_sigmas: [3, 8]
+  dark_factors: [0.25, 0.1]
+  bright_amounts: [0.6, 0.85]
+  rotations: [90, 180]
+
+bootstrap:
+  n: 2000
+  seed: 0
+
+latency:
+  n_questions: 200
+  warmup: 10
