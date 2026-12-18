@@ -148,7 +148,30 @@ def _event_of(name: str) -> str:
     return Path(name).name.rsplit("_", 3)[0]
 
 
-def prepare_bright(out_dir: Path, per_event: int = 6, events=None) -> list[dict]:
+def _scan_labels(names: list[str], threads: int = 8) -> list[tuple]:
+    """(name, building fraction, damaged share of building pixels, tile center) for label tiles,
+    read in parallel straight out of BRIGHT's target.zip."""
+    import tifffile
+    from remotezip import RemoteZip
+
+    def work(chunk):
+        out = []
+        with RemoteZip(f"{BRIGHT_URL}/target.zip") as z:
+            for n in chunk:
+                raw = z.read(n)
+                with tifffile.TiffFile(io.BytesIO(raw)) as t:
+                    a = t.pages[0].asarray()
+                b = int((a > 0).sum())
+                out.append((n, b / a.size, int((a >= 2).sum()) / max(b, 1), tile_center_latlon(raw)))
+        return out
+
+    chunks = [names[i::threads] for i in range(threads)]
+    with ThreadPoolExecutor(threads) as ex:
+        parts = list(ex.map(work, [c for c in chunks if c]))
+    return [r for part in parts for r in part]
+
+
+def prepare_bright(out_dir: Path, per_event: int = 6, events=None, threads: int = 8) -> list[dict]:
     """Pre-event optical tiles (all buildings intact), preferring areas that the disaster later
     damaged most, as in the image pairs of Chen et al. (2026). Turkey tiles are grouped by the
     nearest town in TURKEY_PLACES (within 25 km) and `per_event` tiles are kept per town.
@@ -169,17 +192,11 @@ def prepare_bright(out_dir: Path, per_event: int = 6, events=None) -> list[dict]
                 print(f"BRIGHT: no tiles for {ev}")
                 continue
             groups: dict[str, list] = {}
-            for n in lab:
-                raw = tz.read(n)
-                with tifffile.TiffFile(io.BytesIO(raw)) as t:
-                    a = t.pages[0].asarray()
-                b = int((a > 0).sum())
-                if b < 0.02 * a.size:
+            for n, b_frac, share, ll in _scan_labels(lab, threads):
+                if b_frac < 0.02:
                     continue
-                share = int((a >= 2).sum()) / b
-                place, date = BRIGHT_EVENTS[ev]
+                place = BRIGHT_EVENTS[ev][0]
                 if ev == "turkey-earthquake":
-                    ll = tile_center_latlon(raw)
                     if ll is None:
                         continue
                     d, place = min((haversine_km(ll[0], ll[1], la, lo), p) for p, la, lo in TURKEY_PLACES)
