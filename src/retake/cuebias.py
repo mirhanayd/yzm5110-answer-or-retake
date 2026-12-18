@@ -237,7 +237,7 @@ def prepare_xbd(out_dir: Path, per_event: int = 6, events=None, split: str = "tr
     the selection rule of Chen et al. (2026)."""
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    events = events or ["palu-tsunami", "santa-rosa-wildfire", "guatemala-volcano", "hurricane-michael"]
+    events = events or ["palu-tsunami", "santa-rosa-wildfire", "hurricane-michael", "hurricane-harvey"]
     base = f"https://huggingface.co/datasets/{XBD_REPO}/resolve/main"
     labels = [n for n in _hf_list(XBD_REPO, f"{split}/labels") if n.endswith("_post_disaster.json")]
     rows = []
