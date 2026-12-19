@@ -187,6 +187,23 @@ def main():
             n_tiles=("image", "nunique"), plain=("m_plain", lambda v: (v > 0).mean()),
             cal_learned=("m_cal_learned", lambda v: (v > 0).mean())).to_csv(paths.cue / "cue_detection_by_damage.csv")
 
+    # why VCD keeps the cue effect: shifts of the margin on intact tiles (alpha = 1)
+    dec = []
+    it = plain_q[plain_q["kind"] == "intact"]
+    base_m = it[it["condition"] == "none"].set_index("image")["m_plain"]
+    for grp in ("place", "other", "control"):
+        s_ = it[it["condition"].map(cuebias._cond_group) == grp]
+        d_img = s_["m_plain"].to_numpy() - base_m.reindex(s_["image"]).to_numpy()
+        d_g = s_["d_grey"].to_numpy()
+        dec.append({"cue": grp, "shift_on_tile": float(np.mean(d_img)), "shift_on_grey": float(np.mean(d_g)),
+                    "left_by_calibration": float(np.mean(d_img - d_g)),
+                    "left_by_vcd": float(np.mean(2 * d_img - d_g))})
+    nc = it[it["condition"] == "none"]
+    dec.append({"cue": "none: VCD turns no into yes", "shift_on_tile": float(((nc["m_plain"] <= 0) & (nc["m_vcd_grey"] > 0)).sum()),
+                "shift_on_grey": float(len(nc)), "left_by_calibration": float(nc["m_grey"].mean()),
+                "left_by_vcd": float(nc[(nc["m_plain"] <= 0) & (nc["m_vcd_grey"] > 0)]["m_plain"].median())})
+    pd.DataFrame(dec).to_csv(paths.cue / "cue_decomposition.csv", index=False)
+
     meta = {"n_tiles": int(clean["image"].nunique()),
             "n_events_intact": int(clean[clean["kind"] == "intact"]["event"].nunique()),
             "n_events_damaged": int(clean[clean["kind"] == "damaged"]["event"].nunique()),
