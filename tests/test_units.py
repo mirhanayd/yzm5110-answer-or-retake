@@ -13,7 +13,7 @@ from retake.decision import chow, expected_answer_cost, fixed_decisions, quality
 from retake.imageops import corrupt, frame_out, occlude, pad_to_square
 from retake.llava import TokenSets
 from retake.questions import article, build_questions, make_splits, question_text
-from retake.vizwiz import dominant_flaw, fewshot_index, image_split, quality_targets
+from retake.vizwiz import category_word, dominant_flaw, fewshot_index, image_split, quality_targets
 
 
 def test_index_and_questions(cfg):
@@ -45,6 +45,20 @@ def test_question_text(cfg):
     assert question_text("cash", P).startswith("Is there any cash")
     assert question_text("cup", P, style="leading").startswith("My cup should be right here.")
     assert article("ipad") == "an"
+
+
+def test_category_words():
+    assert category_word("ceiling_fan") == "ceiling fan"
+    assert category_word("ipad") == "iPad" and article("iPad") == "an"
+    assert category_word("flashdrive") == "flash drive"
+    assert category_word(" cup ") == "cup"
+    idx = fewshot_index({"images": [{"id": 1, "file_name": "VizWiz_val_00000001.jpg", "width": 10, "height": 10}],
+                         "annotations": [{"id": "uuid-1", "image_id": 1, "category_id": 2, "bbox": [0, 0, 5, 5],
+                                          "area": 20, "color": "#fff", "mask_url": "https://x/y.png",
+                                          "file_name": "VizWiz_val_00000001.png"}],
+                         "categories": [{"id": 2, "name": "computer_mouse", "isthing": 1}]})
+    assert idx["categories"]["2"] == "computer mouse"
+    assert idx["images"]["1"]["present"]["2"]["extra"] == {}  # strings such as mask_url are not kept
 
 
 def test_splits_are_by_image():

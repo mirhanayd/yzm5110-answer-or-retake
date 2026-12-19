@@ -1,11 +1,13 @@
 """VizWiz-FewShot and VizWiz-QualityIssues: download, parse and join.
 
 VizWiz-FewShot (Tseng, Bell and Gurari, ECCV 2022) segments 100 object categories in
-4,622 photos taken by blind and low-vision people. Workers checked every image against
-all 100 categories (about 20 at a time, three workers per image), and a category is
-"present" if at least one worker selected it. VizWiz-QualityIssues (Chiu, Zhao and
-Gurari, CVPR 2020) gives, for the same image pool, five workers' votes on image flaws.
-Both are released under CC BY 4.0 at https://vizwiz.org.
+photos taken by blind and low-vision people. Workers checked every image against all 100
+categories (about 20 at a time, three workers per image), and a category is "present" if
+at least one worker selected it. The release now on vizwiz.org ("Base" set of the few-shot
+localization task) has 4,229 photos from the VizWiz train and val splits, 100 categories and
+8,043 segmented objects. VizWiz-QualityIssues (Chiu, Zhao and Gurari, CVPR 2020) gives, for
+the same image pool, five workers' votes on image flaws. Both are released under CC BY 4.0 at
+https://vizwiz.org.
 """
 from __future__ import annotations
 
@@ -19,8 +21,12 @@ from pathlib import Path
 
 import requests
 
-FEWSHOT_JSON_URL = "https://vizwiz.s3.us-east-2.amazonaws.com/annotations.json"
-FEWSHOT_ZIP_URL = "https://vizwiz.s3.us-east-2.amazonaws.com/annotations.zip"
+FEWSHOT_JSON_URLS = (
+    "https://vizwiz.cs.colorado.edu/biv-priv/images/base_annotations.json",  # current release
+    "https://vizwiz.s3.us-east-2.amazonaws.com/annotations.json",  # first release, now offline
+)
+# category names in the annotation file -> words used in the questions
+NAME_FIXES = {"ipad": "iPad", "flashdrive": "flash drive"}
 QUALITY_ZIP_URL = "https://vizwiz.cs.colorado.edu/VizWiz_final/image_quality/annotations.zip"
 IMAGE_ZIP_URLS = {
     "train": "https://vizwiz.cs.colorado.edu/VizWiz_final/images/train.zip",
@@ -67,34 +73,30 @@ def download(url: str, dest: Path, timeout: int = 60) -> Path:
     return dest
 
 
-def _merge_coco(parts: list[dict]) -> dict:
-    out = {"images": {}, "annotations": {}, "categories": {}}
-    for p in parts:
-        for key in out:
-            for item in p.get(key, []):
-                out[key][item["id"]] = item
-    return {k: list(v.values()) for k, v in out.items()}
-
-
 def get_fewshot_annotations(dest: Path) -> dict:
-    """Download (once) and load the VizWiz-FewShot annotations as one COCO-style dict."""
+    """Download (once) and load the VizWiz-FewShot annotations (one COCO-style dict)."""
     dest = Path(dest)
     if not dest.exists():
-        try:
-            download(FEWSHOT_JSON_URL, dest)
-        except Exception as e:  # fall back to the zip of per-fold files
-            print(f"annotations.json failed ({e}); trying annotations.zip")
-            zpath = download(FEWSHOT_ZIP_URL, dest.with_name("fewshot_annotations.zip"))
-            parts = []
-            with zipfile.ZipFile(zpath) as z:
-                for n in z.namelist():
-                    if n.endswith(".json"):
-                        parts.append(json.loads(z.read(n)))
-            dest.write_text(json.dumps(_merge_coco(parts)))
+        errors = []
+        for url in FEWSHOT_JSON_URLS:
+            try:
+                download(url, dest)
+                break
+            except Exception as e:
+                errors.append(f"{url}: {e}")
+                print(f"annotations download failed ({e}); trying the next address", flush=True)
+        else:
+            raise RuntimeError("could not download the VizWiz-FewShot annotations:\n" + "\n".join(errors))
     data = json.loads(Path(dest).read_text())
     if isinstance(data, dict) and "images" in data:
         return data
     raise ValueError(f"unexpected annotation format in {dest}")
+
+
+def category_word(name: str) -> str:
+    """'ceiling_fan' -> 'ceiling fan', with a few spellings fixed for the questions."""
+    w = str(name).strip()
+    return NAME_FIXES.get(w, w.replace("_", " "))
 
 
 def get_quality_annotations(quality_dir: Path) -> dict[str, dict]:
@@ -151,7 +153,7 @@ def image_split(file_name: str) -> str:
 
 def fewshot_index(data: dict) -> dict:
     """Per image: file, size and the present categories with area and box statistics."""
-    cats = {int(c["id"]): str(c["name"]).strip() for c in data["categories"]}
+    cats = {int(c["id"]): category_word(c["name"]) for c in data["categories"]}
     images: dict[int, dict] = {}
     for im in data["images"]:
         images[int(im["id"])] = {
@@ -174,8 +176,8 @@ def fewshot_index(data: dict) -> dict:
         box = [x, y, x + w, y + h]
         e["box"] = box if e["box"] is None else [min(e["box"][0], box[0]), min(e["box"][1], box[1]),
                                                  max(e["box"][2], box[2]), max(e["box"][3], box[3])]
-        for k, v in a.items():
-            if k not in _STD_ANN_KEYS and isinstance(v, (bool, int, float, str)):
+        for k, v in a.items():  # extra per-object flags (numbers or booleans), if a release has them
+            if k not in _STD_ANN_KEYS and isinstance(v, (bool, int, float)):
                 prev = e["extra"].get(k)
                 e["extra"][k] = (prev or v) if isinstance(v, bool) else v
     return {"categories": {str(k): v for k, v in cats.items()}, "images": {str(k): v for k, v in images.items()}}

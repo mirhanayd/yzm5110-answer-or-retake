@@ -14,9 +14,9 @@ here?" sends the user away without the wallet; a false "no" to "is there an obst
 dangerous one. A useful system should answer when the photo supports an answer, and otherwise say
 "take a new photo" and why.
 
-This repository builds that system and tests it on VizWiz-FewShot, 4,622 photos taken by blind
-people with 100 annotated object categories, joined with the VizWiz-QualityIssues labels of the
-same photos.
+This repository builds that system and tests it on VizWiz-FewShot (the release now on vizwiz.org:
+4,229 photos taken by blind people, 100 annotated object categories), joined with the
+VizWiz-QualityIssues labels of the same photos.
 
 ## How it works
 
