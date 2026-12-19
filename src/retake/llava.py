@@ -3,7 +3,11 @@
 The prompt template and the tokenization follow my Project 1 code
 (github.com/mirhanayd/yzm5110-vcd-pope, src/vcdpope/model.py), which mirrors the official
 LLaVA/VCD POPE evaluation script. New here: batching with left padding, scoring only the
-next token (logits_to_keep=1), and LLaVA's pad-to-square image setting.
+next token (logits_to_keep=1), LLaVA's pad-to-square image setting, and a prompt-prefix
+cache. Every prompt starts with the same system text, "USER: " and the 576 image tokens, and
+only the question after the image differs. The prefix is run once per image and its keys and
+values are reused for every question about that image (cached_next_token_logprobs); the
+result is the same as running the whole prompt (tests/test_pipeline.py).
 
 Every answer in this project is one word, so the decision is made at the first generated
 token. After "ASSISTANT:" LLaVA-1.5 emits "▁Yes" (id 3869) or "▁No" (id 1939); a readout
@@ -149,4 +153,49 @@ def next_token_logprobs(lm: LM, prompts: list[str], pixels: torch.Tensor) -> tor
                    attention_mask=attn.to(lm.device), position_ids=position_ids.to(lm.device),
                    use_cache=False, logits_to_keep=1)
     logits = out.logits[:, -1, :REAL_VOCAB].float()
+    return torch.log_softmax(logits, dim=-1)
+
+
+def prompt_parts(question: str, lm: LM) -> tuple[list[int], list[int]]:
+    """Token ids of a prompt, split after its last image token: (shared prefix, question part)."""
+    ids = encode(build_prompt(question), lm)
+    last = max(i for i, t in enumerate(ids) if t == lm.image_token_id)
+    return ids[: last + 1], ids[last + 1:]
+
+
+@torch.no_grad()
+def image_prefix_cache(lm: LM, pixels: torch.Tensor) -> tuple:
+    """Run the shared prompt prefix (system text, "USER: " and the image tokens) once per image.
+    Returns the key/value cache as a tuple of (keys, values) per layer, batch = images."""
+    prefix, _ = prompt_parts("x", lm)
+    input_ids = torch.tensor([prefix] * pixels.shape[0], dtype=torch.long, device=lm.device)
+    out = lm.model(input_ids=input_ids, pixel_values=pixels.to(lm.device, lm.dtype),
+                   attention_mask=torch.ones_like(input_ids), use_cache=True, logits_to_keep=1)
+    pkv = out.past_key_values
+    return tuple(pkv.to_legacy_cache()) if hasattr(pkv, "to_legacy_cache") else tuple(pkv)
+
+
+@torch.no_grad()
+def cached_next_token_logprobs(lm: LM, cache: tuple, rows, suffixes: list[list[int]]) -> torch.Tensor:
+    """Next-token log-probabilities, (B, 32000) float32, for prompts whose prefix is already in
+    `cache`. rows[i] is the image (cache row) of prompt i and suffixes[i] its token ids after the
+    image tokens. Suffixes are right-padded and each row is read at its own last real token."""
+    from transformers import DynamicCache
+
+    B = len(suffixes)
+    Lp = cache[0][0].shape[2]
+    Ls = max(len(t) for t in suffixes)
+    input_ids = torch.full((B, Ls), lm.pad_id, dtype=torch.long)
+    smask = torch.zeros((B, Ls), dtype=torch.long)
+    for i, t in enumerate(suffixes):
+        input_ids[i, : len(t)] = torch.tensor(t, dtype=torch.long)
+        smask[i, : len(t)] = 1
+    attn = torch.cat([torch.ones((B, Lp), dtype=torch.long), smask], dim=1)
+    idx = torch.as_tensor(list(rows), dtype=torch.long, device=cache[0][0].device)
+    past = DynamicCache.from_legacy_cache(tuple((k.index_select(0, idx), v.index_select(0, idx)) for k, v in cache))
+    position_ids = torch.arange(Lp, Lp + Ls, dtype=torch.long).unsqueeze(0).expand(B, -1)
+    out = lm.model(input_ids=input_ids.to(lm.device), attention_mask=attn.to(lm.device),
+                   position_ids=position_ids.to(lm.device), past_key_values=past, use_cache=True)
+    last = (smask.sum(dim=1) - 1).to(out.logits.device)
+    logits = out.logits[torch.arange(B, device=out.logits.device), last, :REAL_VOCAB].float()
     return torch.log_softmax(logits, dim=-1)

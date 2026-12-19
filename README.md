@@ -129,9 +129,12 @@ Kahramanmaraş, İslahiye, Adıyaman and Gaziantep from BRIGHT.
 
 * Answers are read at the first generated token, so VCD and IP-VCD are applied to that token only.
   For one-word answers this is where the decision is made.
-* Questions are scored in batches with left padding in fp16. A test checks that batched and single
-  scores agree on a small model; on the GPU, tiny floating-point differences can still flip an
-  answer whose yes and no scores are almost equal.
+* Every prompt starts with the same system text and the 576 image tokens, so this part is run once
+  per photo and its keys and values are reused for each question about that photo. Two tests check
+  on a small model that this gives the same scores as the full prompt, and
+  `scripts/check_prefix_cache.py` repeats the check with LLaVA-1.5 on the GPU. Scores are computed
+  in fp16, where tiny floating-point differences can still flip an answer whose yes and no scores
+  are almost equal.
 * Model weights are pulled from Hugging Face by name (`llava-hf/llava-1.5-7b-hf`,
   `openai/clip-vit-large-patch14-336`). If those repositories change, results can change.
 * The VizWiz server and the Hugging Face mirrors are external services.
@@ -149,7 +152,7 @@ Kahramanmaraş, İslahiye, Adıyaman and Gaziantep from BRIGHT.
 configs/default.yaml       every setting of the pipeline
 src/retake/vizwiz.py       download and parsing of VizWiz-FewShot and QualityIssues
 src/retake/questions.py    POPE-style questions, splits by photo
-src/retake/llava.py        LLaVA-1.5 loading, prompts, batched next-token scoring
+src/retake/llava.py        LLaVA-1.5 loading, prompts, next-token scoring with a prompt cache
 src/retake/contrast.py     VCD, guided VCD and IP-VCD at the first token
 src/retake/passes.py       runs the passes of every question, resumable
 src/retake/quality.py      photo-quality estimator on CLIP features

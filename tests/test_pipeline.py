@@ -12,7 +12,8 @@ from retake.config import Paths
 from retake.decision import available
 from retake.evaluation import add_clip, add_quality, build_table, evaluate_split
 from retake.imageops import load_image
-from retake.llava import next_token_logprobs, pixel_values, build_prompt
+from retake.llava import (build_prompt, cached_next_token_logprobs, image_prefix_cache, next_token_logprobs,
+                          pixel_values, prompt_parts)
 from retake.passes import done_qids, load_records, run_passes
 from retake.quality import fit_quality, score_embeddings
 from retake.questions import build_questions, make_splits
@@ -36,6 +37,50 @@ def test_left_padding_matches_single(tiny_lm):
     two = next_token_logprobs(tiny_lm, prompts[1:], px[1:])
     assert torch.allclose(both[0], one[0], atol=1e-4)
     assert torch.allclose(both[1], two[0], atol=1e-4)
+
+
+def test_prefix_cache_matches_full_prompt(tiny_lm):
+    rng = np.random.default_rng(3)
+    from PIL import Image
+
+    imgs = [Image.fromarray(rng.integers(0, 256, (50 + 20 * i, 80, 3), dtype=np.uint8)) for i in range(2)]
+    px = pixel_values(imgs, tiny_lm, "pad")
+    questions = ["Is there a cup in the image?",
+                 "Is there an umbrella in the image? If you cannot tell from the image, answer unknown.",
+                 "My keys should be right here. Is there any wine in the image? Please answer this question with one word.",
+                 "Is there a dog in the image?"]
+    rows = [0, 1, 1, 0]
+    full = next_token_logprobs(tiny_lm, [build_prompt(q) for q in questions], px[rows])
+    kv = image_prefix_cache(tiny_lm, px)
+    cached = cached_next_token_logprobs(tiny_lm, kv, rows, [prompt_parts(q, tiny_lm)[1] for q in questions])
+    assert torch.allclose(full, cached, atol=1e-4)
+    prefixes = {tuple(prompt_parts(q, tiny_lm)[0]) for q in questions}
+    assert len(prefixes) == 1  # the part before the question is the same for every prompt
+
+
+def test_run_passes_rows_match_reference(tiny_lm, cfg, tmp_path):
+    """The cached runner gives every question the log-probs of its own image and prompt."""
+    from PIL import Image
+
+    rng = np.random.default_rng(5)
+    pics = {k: Image.fromarray(rng.integers(0, 256, (40 + 10 * k, 70, 3), dtype=np.uint8)) for k in range(3)}
+    qs = []
+    for k, cats in [(0, ["cup", "dog"]), (1, ["umbrella"]), (2, ["wine", "keys", "fan", "sofa"])]:
+        for c in cats:
+            qs.append({"qid": f"{k}_{c}", "image_id": k, "category": c, "label": 1})
+    out = tmp_path / "rows.jsonl"
+    run_passes(tiny_lm, qs, cfg, out, ["clean", "guided"], lambda q: pics[q["image_id"]], batch_size=2)
+    recs = load_records(out)
+    sets = tiny_lm.sets
+    for q in qs:
+        for p, kind in (("clean", "base"), ("guided", "guided")):
+            from retake.questions import question_text
+
+            prompt = build_prompt(question_text(q["category"], cfg["prompts"], kind, "standard"))
+            lp = next_token_logprobs(tiny_lm, [prompt], pixel_values([pics[q["image_id"]]], tiny_lm, cfg["image_mode"]))[0]
+            want = [torch.logsumexp(lp[sets.yes], 0).item(), torch.logsumexp(lp[sets.no], 0).item()]
+            got = recs[q["qid"]]["passes"][p][:2]
+            assert np.allclose(got, want, atol=1e-4), (q["qid"], p, got, want)
 
 
 def load_image_dummy():
