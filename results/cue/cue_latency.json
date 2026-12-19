@@ -1,0 +1,6 @@
+[
+ {"method": "plain question", "p50_ms": 295.2, "p95_ms": 298.1, "n": 47, "peak_mem_gb": 14.04},
+ {"method": "calibrated question", "p50_ms": 289.2, "p95_ms": 294.2, "n": 47, "peak_mem_gb": 14.04},
+ {"method": "VCD, noised tile", "p50_ms": 568.6, "p95_ms": 574.3, "n": 47, "peak_mem_gb": 14.04},
+ {"method": "CLIP image-only", "p50_ms": 32.4, "p95_ms": 33.6, "n": 47, "peak_mem_gb": 13.99}
+]

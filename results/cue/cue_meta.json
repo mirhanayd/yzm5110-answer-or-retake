@@ -1,0 +1,8 @@
+{
+ "n_tiles": 343,
+ "n_events_intact": 21,
+ "n_events_damaged": 10,
+ "grey_margin_no_cue": -2.156255960464477,
+ "n_records": 13377,
+ "n_clip_embeddings": 1372
+}

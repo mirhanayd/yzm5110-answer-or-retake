@@ -75,8 +75,43 @@ def clip_image_only(paths, man):
     return pd.DataFrame(rows)
 
 
+def plot_effects(eff, out):
+    """Figure of the report: cue effect on intact tiles and detection on damaged tiles per method."""
+    plt.rcParams.update({"font.size": 9, "axes.labelsize": 9, "xtick.labelsize": 7, "ytick.labelsize": 7,
+                         "legend.fontsize": 8, "axes.spines.top": False, "axes.spines.right": False,
+                         "legend.frameon": False, "savefig.dpi": 400, "savefig.bbox": "tight",
+                         "axes.titlelocation": "left"})
+    meths = [k for k in LABELS if k in set(eff["method"])]
+    ys = list(range(len(meths)))
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.2), sharey=True, gridspec_kw={"wspace": 0.12})
+    ax = axes[0]
+    sub = eff[(eff["kind"] == "intact") & (eff["cond"] == "place")].set_index("method").reindex(meths)
+    ax.errorbar(sub["effect_pp"], ys, xerr=[sub["effect_pp"] - sub["lo_pp"], sub["hi_pp"] - sub["effect_pp"]],
+                fmt="o", color="#0072B2", ecolor="#6B6B6B", ms=4, capsize=2)
+    ax.axvline(0, color="#6B6B6B", lw=0.8)
+    ax.set_title(f"Intact buildings ({int(sub['n_events'].max())} disasters)")
+    ax.set_xlabel("Extra damage reports when the place\nis named (points, 95% CI)")
+    ax = axes[1]
+    sub = eff[(eff["kind"] == "damaged") & (eff["cond"] == "place")].set_index("method").reindex(meths)
+    ax.plot(100 * sub["rate_none"], ys, ls="none", marker="o", mfc="white", mec="#0072B2", ms=5,
+            label="no place named")
+    ax.plot(100 * sub["rate_cue"], ys, ls="none", marker="o", color="#0072B2", ms=4, label="place named")
+    ax.set_title(f"Damaged buildings ({int(sub['n_events'].max())} disasters)")
+    ax.set_xlabel("Damaged tiles reported\nas damaged (%)")
+    ax.set_xlim(-5, 105)
+    ax.legend(loc="lower left", fontsize=7, handletextpad=0.3)
+    axes[0].set_yticks(ys, [LABELS[k] for k in meths])
+    axes[0].invert_yaxis()
+    fig.savefig(out)
+    plt.close(fig)
+
+
 def main():
-    args, cfg, paths = parse(__doc__)
+    args, cfg, paths = parse(__doc__, lambda ap: ap.add_argument(
+        "--figure-only", default=None, help="draw the figure from a saved cue_effects.csv and stop"))
+    if args.figure_only:
+        plot_effects(pd.read_csv(args.figure_only), paths.figures / "fig_cue_effects.png")
+        return
     nb, seed = cfg["bootstrap"]["n"], cfg["bootstrap"]["seed"]
     df = pd.read_csv(paths.cue / "cue_records.csv")
     excl_file = Path(__file__).resolve().parent.parent / "configs" / "cue_exclude.txt"
@@ -213,33 +248,7 @@ def main():
     show = eff[eff["cond"].isin(["place", "other", "control"])]
     print(show.round(2).to_string(index=False))
 
-    plt.rcParams.update({"font.size": 9, "axes.labelsize": 9, "xtick.labelsize": 7, "ytick.labelsize": 7,
-                         "legend.fontsize": 8, "axes.spines.top": False, "axes.spines.right": False,
-                         "legend.frameon": False, "savefig.dpi": 400, "savefig.bbox": "tight",
-                         "axes.titlelocation": "left"})
-    meths = [k for k in LABELS if k in set(eff["method"])]
-    ys = list(range(len(meths)))
-    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.2), sharey=True, gridspec_kw={"wspace": 0.12})
-    ax = axes[0]
-    sub = eff[(eff["kind"] == "intact") & (eff["cond"] == "place")].set_index("method").reindex(meths)
-    ax.errorbar(sub["effect_pp"], ys, xerr=[sub["effect_pp"] - sub["lo_pp"], sub["hi_pp"] - sub["effect_pp"]],
-                fmt="o", color="#0072B2", ecolor="#6B6B6B", ms=4, capsize=2)
-    ax.axvline(0, color="#6B6B6B", lw=0.8)
-    ax.set_title(f"Intact buildings ({int(sub['n_events'].max())} disasters)")
-    ax.set_xlabel("Extra damage reports when the place\nis named (points, 95% CI)")
-    ax = axes[1]
-    sub = eff[(eff["kind"] == "damaged") & (eff["cond"] == "place")].set_index("method").reindex(meths)
-    ax.plot(100 * sub["rate_none"], ys, ls="none", marker="o", mfc="white", mec="#0072B2", ms=5,
-            label="no place named")
-    ax.plot(100 * sub["rate_cue"], ys, ls="none", marker="o", color="#0072B2", ms=4, label="place named")
-    ax.set_title(f"Damaged buildings ({int(sub['n_events'].max())} disasters)")
-    ax.set_xlabel("Damaged tiles reported\nas damaged (%)")
-    ax.set_xlim(-5, 105)
-    ax.legend(loc="lower left", fontsize=7, handletextpad=0.3)
-    axes[0].set_yticks(ys, [LABELS[k] for k in meths])
-    axes[0].invert_yaxis()
-    fig.savefig(paths.figures / "fig_cue_effects.png")
-    plt.close(fig)
+    plot_effects(eff, paths.figures / "fig_cue_effects.png")
     print("figure ->", paths.figures / "fig_cue_effects.png")
 
 

@@ -1,0 +1,8 @@
+variant,false_alarm_no_cue,false_alarm_true_place,detection_no_cue,detection_true_place,balanced_error
+"VCD grey, alpha 0.25",0.125,0.226,0.653,0.729,0.255
+"VCD grey, alpha 0.5",0.18,0.263,0.712,0.773,0.249
+"VCD grey, alpha 1",0.274,0.378,0.779,0.804,0.267
+"VCD grey, alpha 2",0.406,0.511,0.824,0.835,0.321
+"VCD grey, alpha 4",0.524,0.675,0.832,0.863,0.394
+"calibration, strength 0.5, no threshold",0.054,0.028,0.535,0.55,0.279
+"calibration, strength 1, no threshold",0.054,0.014,0.535,0.43,0.325

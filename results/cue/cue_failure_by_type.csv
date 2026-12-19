@@ -1,0 +1,8 @@
+type,plain_fa_none,plain_det_none,plain_fa_place,plain_det_place,cfc_grey_fa_none,cfc_grey_det_none,cfc_grey_fa_place,cfc_grey_det_place,cal_learned_fa_none,cal_learned_det_none,cal_learned_fa_place,cal_learned_det_place
+earthquake,0.087,0.0,0.187,0.143,0.087,0.0,0.027,0.0,0.34,0.286,0.273,0.143
+explosion,0.062,,0.15,,0.062,,0.0,,0.25,,0.062,
+flood,0.15,0.0,0.4,0.083,0.15,0.0,0.0,0.0,0.283,0.583,0.292,0.667
+storm,0.044,0.587,0.131,0.763,0.044,0.587,0.042,0.409,0.153,0.894,0.085,0.866
+tsunami,0.0,1.0,0.083,1.0,0.0,1.0,0.0,0.667,0.083,1.0,0.167,1.0
+volcano,0.033,0.0,0.2,0.0,0.033,0.0,0.0,0.0,0.167,0.0,0.17,0.0
+wildfire,0.0,1.0,0.0,1.0,0.0,1.0,0.0,1.0,0.025,1.0,0.0,1.0
