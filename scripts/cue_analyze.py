@@ -4,6 +4,7 @@ the calibration strength learned with one disaster held out, the ablations (refe
 VCD strength), the unimodal answers (text only: the grey image; image only: CLIP), changed tiles,
 the failure analysis and a figure. Runs on a CPU from results/cue/."""
 import json
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -78,6 +79,11 @@ def main():
     args, cfg, paths = parse(__doc__)
     nb, seed = cfg["bootstrap"]["n"], cfg["bootstrap"]["seed"]
     df = pd.read_csv(paths.cue / "cue_records.csv")
+    excl_file = Path(__file__).resolve().parent.parent / "configs" / "cue_exclude.txt"
+    if excl_file.exists():  # tiles excluded after the run are dropped here too
+        excl = {ln.split("#")[0].strip() for ln in excl_file.read_text().splitlines()} - {""}
+        print(f"leaving out {df[df['image'].isin(excl)]['image'].nunique()} excluded tiles")
+        df = df[~df["image"].isin(excl)]
     if "corruption" not in df:
         df["corruption"] = "clean"
     df, params = cuebias.learned_calibration(df)
