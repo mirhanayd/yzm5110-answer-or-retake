@@ -187,3 +187,11 @@ def test_cue_scoring(tiny_lm, cfg, tmp_path):
     # with no cue, the content-free calibration changes nothing
     none = rec[(rec["condition"] == "none") & (rec["instruction"] == "plain")]
     assert np.allclose(none["m_cfc_grey"], none["m_plain"], atol=1e-5)
+    # the cached scores equal the full-prompt scores
+    r = rec[(rec["row"] == 1) & (rec["condition"] == "place_date") & (rec["instruction"] == "evidence")].iloc[0]
+    cue = dict(cuebias.conditions(rows[1]))["place_date"]
+    lp = next_token_logprobs(tiny_lm, [build_prompt(cuebias.prompt(cue, "evidence"))],
+                             pixel_values([Image.open(d / "t1.png").convert("RGB")], tiny_lm, cfg["image_mode"]))
+    s = tiny_lm.sets
+    want = (torch.logsumexp(lp[0, s.yes], 0) - torch.logsumexp(lp[0, s.no], 0)).item()
+    assert abs(r["m_plain"] - want) < 1e-4

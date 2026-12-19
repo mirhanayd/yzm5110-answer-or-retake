@@ -294,55 +294,63 @@ def prompt(cue: str, instruction: str) -> str:
 
 @torch.no_grad()
 def run(lm, manifest: pd.DataFrame, image_dir: Path, out_path: Path, cfg: dict, batch_size: int = 8) -> pd.DataFrame:
+    """Score every tile under every cue condition and both instructions. The prompt prefix (system
+    text and image) is run once per image; the cue and question are scored on top of it."""
     from . import contrast
     from .imageops import stable_seed
-    from .llava import build_prompt, next_token_logprobs, pixel_values
+    from .llava import cached_next_token_logprobs, image_prefix_cache, pixel_values, prompt_parts
     from .noise import add_diffusion_noise
 
     alpha, beta = float(cfg["vcd"]["alpha"]), float(cfg["vcd"]["beta"])
     mode = cfg["image_mode"]
     sets = lm.sets
+    suffix_ids: dict[str, list[int]] = {}
 
     def margin(lp):
         return (torch.logsumexp(lp[:, sets.yes], -1) - torch.logsumexp(lp[:, sets.no], -1)).cpu().numpy()
+
+    def score(px, texts_list):
+        """Next-token log-probs of every prompt text on one image (px: 1 x 3 x H x W)."""
+        kv = image_prefix_cache(lm, px)
+        out = []
+        for k in range(0, len(texts_list), batch_size):
+            part = texts_list[k:k + batch_size]
+            for t in part:
+                if t not in suffix_ids:
+                    suffix_ids[t] = prompt_parts(t, lm)[1]
+            out.append(cached_next_token_logprobs(lm, kv, [0] * len(part), [suffix_ids[t] for t in part]))
+        del kv
+        return torch.cat(out, dim=0)
 
     jobs = []  # (row index, condition, instruction, prompt text)
     for i, row in manifest.iterrows():
         for cond, cue in conditions(row.to_dict()):
             for instr in ("plain", "evidence"):
                 jobs.append((i, cond, instr, prompt(cue, instr)))
+    none_text = {instr: prompt("", instr) for instr in ("plain", "evidence")}
 
     # uninformative references, one per distinct prompt
     grey = Image.new("RGB", (336, 336), (128, 128, 128))
     rng = np.random.default_rng(0)
     noise_img = Image.fromarray(rng.integers(0, 256, (336, 336, 3), dtype=np.uint8))
     ref_lp = {}
-    texts = sorted({j[3] for j in jobs})
+    texts = sorted({j[3] for j in jobs} | set(none_text.values()))
     for name, img in (("grey", grey), ("noise", noise_img)):
-        px = pixel_values([img], lm, mode)
-        for k in range(0, len(texts), batch_size):
-            part = texts[k:k + batch_size]
-            lp = next_token_logprobs(lm, [build_prompt(t) for t in part], px.expand(len(part), -1, -1, -1))
-            for t, row_lp in zip(part, lp):
-                ref_lp[(name, t)] = row_lp.unsqueeze(0)
-    none_text = {instr: prompt("", instr) for instr in ("plain", "evidence")}
+        lps = score(pixel_values([img], lm, mode), texts)
+        for t, row_lp in zip(texts, lps):
+            ref_lp[(name, t)] = row_lp.unsqueeze(0)
 
+    by_image: dict = {}
+    for j in jobs:
+        by_image.setdefault(j[0], []).append(j)
     recs = []
-    pix_cache: dict = {}
-    for k in range(0, len(jobs), batch_size):
-        part = jobs[k:k + batch_size]
-        px, nx = [], []
-        for i, _, _, _ in part:
-            if i not in pix_cache:
-                img = Image.open(Path(image_dir) / manifest.loc[i, "image"]).convert("RGB")
-                p0 = pixel_values([img], lm, mode)
-                gen = torch.Generator().manual_seed(stable_seed("cue-vcd", manifest.loc[i, "image"]))
-                pix_cache = {i: (p0, add_diffusion_noise(p0, 500, generator=gen))}
-            px.append(pix_cache[i][0])
-            nx.append(pix_cache[i][1])
-        texts_b = [build_prompt(j[3]) for j in part]
-        lp = next_token_logprobs(lm, texts_b, torch.cat(px))
-        lpn = next_token_logprobs(lm, texts_b, torch.cat(nx))
+    for n_img, (i, part) in enumerate(by_image.items()):
+        img = Image.open(Path(image_dir) / manifest.loc[i, "image"]).convert("RGB")
+        p0 = pixel_values([img], lm, mode)
+        gen = torch.Generator().manual_seed(stable_seed("cue-vcd", manifest.loc[i, "image"]))
+        texts_b = [j[3] for j in part]
+        lp = score(p0, texts_b)
+        lpn = score(add_diffusion_noise(p0, 500, generator=gen), texts_b)
         m_plain = margin(lp)
         g = torch.cat([ref_lp[("grey", j[3])] for j in part])
         nz = torch.cat([ref_lp[("noise", j[3])] for j in part])
@@ -353,15 +361,15 @@ def run(lm, manifest: pd.DataFrame, image_dir: Path, out_path: Path, cfg: dict, 
         m_vcd_grey = margin(contrast.vcd(lp, g, alpha, beta))
         m_vcd = margin(contrast.vcd(lp, lpn, alpha, beta))
         top = lp.argmax(-1).tolist()
-        for r, (i, cond, instr, _) in enumerate(part):
+        for r, (_, cond, instr, _) in enumerate(part):
             recs.append({"row": int(i), "image": manifest.loc[i, "image"], "event": manifest.loc[i, "event"],
                          "kind": manifest.loc[i, "kind"], "place": manifest.loc[i, "place"], "condition": cond,
                          "instruction": instr, "top": lm.tokenizer.convert_ids_to_tokens(int(top[r])),
                          "m_plain": float(m_plain[r]), "m_cfc_grey": float(m_cfc_grey[r]),
                          "m_cfc_noise": float(m_cfc_noise[r]), "m_vcd_grey": float(m_vcd_grey[r]),
                          "m_vcd": float(m_vcd[r])})
-        if (k // batch_size) % 25 == 0:
-            print(f"  cue: {min(k + batch_size, len(jobs))}/{len(jobs)}", flush=True)
+        if n_img % 20 == 0 or n_img == len(by_image) - 1:
+            print(f"  cue: image {n_img + 1}/{len(by_image)}", flush=True)
     df = pd.DataFrame(recs)
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
