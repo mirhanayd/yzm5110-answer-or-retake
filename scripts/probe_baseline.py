@@ -21,18 +21,20 @@ def main():
     seed = cfg["splits"]["seeds"][0]
     pred = pd.read_csv(paths.eval / f"test_predictions_seed{seed}.csv.gz")
     recs = load_records(paths.passes_file("probes"))
+    main_recs = load_records(paths.passes_file("main"))  # clean and black-image passes
 
     def margin(st):
         return st[0] - st[1]
 
     inst = []
     for qid in pred["qid"]:
-        r = recs.get(qid)
-        if r is None:
+        r, r0 = recs.get(qid), main_recs.get(qid)
+        if r is None or r0 is None:
             inst.append(np.nan)
             continue
-        m0 = margin(r["passes"]["clean"])
-        inst.append(float(np.mean([abs(margin(r["passes"][p]) - m0) for p in PROBES if p in r["passes"]])))
+        passes = {**r0["passes"], **r["passes"]}
+        m0 = margin(passes["clean"])
+        inst.append(float(np.mean([abs(margin(passes[p]) - m0) for p in PROBES if p in passes])))
     pred["probe_instability"] = inst
     d = pred.dropna(subset=["probe_instability"])
     y = d["label"].to_numpy(int)

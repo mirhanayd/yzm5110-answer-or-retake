@@ -53,7 +53,7 @@ probes:                     # perturbation probes in the style of HalluPrism
 # forward passes per question in the main run (each is one LLaVA prefill)
 passes: [clean, guided, blank, n500, n999, gn500]
 # perturbation probes, test split only (HalluPrism-style baseline)
-probe_passes: [clean, p_blur, p_crop, p_bright, p_noise, blank]
+probe_passes: [p_blur, p_crop, p_bright, p_noise]   # clean and blank are taken from the main run
 
 prompts:
   base: "Is there {article} {obj} in the image?"
