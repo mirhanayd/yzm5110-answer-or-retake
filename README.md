@@ -123,7 +123,7 @@ The tests download the LLaVA-1.5 tokenizer files (a few MB) from Hugging Face.
   allow that, the script downloads both archives (about 15 GB).
 
 VizWiz data is released under CC BY 4.0 (https://vizwiz.org), and its photos are not part of this
-repository. The side experiment reads tiles of BRIGHT and xBD from their Hugging Face mirrors.
+repository. The second setting reads tiles of BRIGHT and xBD from their Hugging Face mirrors.
 BRIGHT uses Maxar optical images under CC BY-NC 4.0 and xBD is under CC BY-NC-SA 4.0. Neither is
 redistributed here.
 
@@ -163,32 +163,38 @@ Each of the other steps took a few minutes. The whole run used about 11 Colab co
 * `results/eval/test_predictions_seed*.csv.gz`: one row per test question
 * `results/tables/*.md|csv` and `results/figures/*.png`: the tables and figures of the report
 * `results/robustness/` and `results/latency/`: corrupted inputs and latency
-* `results/cue/`: the side experiment
+* `results/cue/`: the second setting (satellite damage reports)
 * `results/passes/*.jsonl.gz`: the per-question records of every LLaVA pass
 
 Unpacked to `results/features/` the pass records let `noise_seeds.py` and `probe_baseline.py` run
 without LLaVA. The robustness records go to `results/robustness/` instead. For `evaluate.py` the
 CLIP features are needed too. They are not included: `run_clip.py` recomputes them from the photos, slowly on a CPU.
 
-## Side experiment: place names and disaster damage
+## Second setting: place names and disaster damage
 
 Chen et al. (2026) showed that naming the place in a request makes multimodal models report
-damage that is not in a satellite image. In their tests the effect did not depend on the image.
-Here three scripts (`cue_prepare.py` to `cue_analyze.py`) test whether a contrast against an
-uninformative grey or noise image removes that prior in LLaVA-1.5. They compare it with the
-instruction to use only the image.
+damage that is not in a satellite image. The `cue_*.py` scripts test whether a calibration
+against an uninformative grey or noise image removes that prior in LLaVA-1.5. They also run VCD, the
+instruction to use only the image and a CLIP classifier as the image-only answer.
 
-134 tiles were scored and four of 138 were left out (see `configs/cue_exclude.txt`). The intact
-ones are pre-disaster tiles of 11 BRIGHT events. 28 of these come from the 2023 earthquake in
-Turkey, with Antakya among the towns. Four xBD events add pairs of tiles from before and after the
-disaster.
+343 tiles were scored. The list is in `results/cue/manifest.csv`, and the 17 tiles left out are
+in `configs/cue_exclude.txt` with the reason for each. Intact buildings come from 21 disasters.
+Eleven are BRIGHT events, and 44 of their tiles show five towns in Turkey before the 2023
+earthquake. The other ten are the xBD events, whose tiles after the disaster are the damaged ones.
 
-On intact buildings, naming the place raised LLaVA-1.5's damage reports from 7 % to 20 %. That is
-+12.5 points (95 % CI 1.6 to 25.3, bootstrap over 15 disasters). Subtracting the shift that the
-place name causes on a plain grey image removed this rise. The "use only the image" instruction
-removed it too. But it also cut the detection of real damage from 75 % to 17 % of the damaged
-tiles. Contrastive decoding against a grey image or diffusion noise did not remove the rise. With
-four damaged disasters the detection numbers are rough.
+On intact buildings, naming the true place raised LLaVA-1.5's damage reports from 5 % to 15 %.
+That is +10.1 points (95 % CI 2.5 to 18.7, bootstrap over disasters). Subtracting the shift that
+the place name causes on a grey image removed this rise. At full strength it also cut the
+detection of real damage. With its strength and a threshold learned on the other disasters,
+the place stopped mattering (-4.6 points with the true place, +0.5 with another disaster's
+place). Detection then stayed near 73 %, but false reports without any cue rose from 5 % to 19 %.
+VCD against a grey image or diffusion noise kept the effect (+10.4 and +8.3 points). The CLIP
+classifier, trained on the other disasters, had the lowest balanced error of all (0.151).
+
+The per-record file of this run is not in the repository: `cue_run.py` writes it again in under
+30 minutes on an L4. Report tables come from `results/cue/`, and
+`python scripts/cue_analyze.py --figure-only results/cue/cue_effects.csv` draws its figure again
+on a CPU. Git history keeps the first run of 19 December (134 tiles, four xBD events).
 
 ## Reproducibility limits
 
@@ -224,7 +230,7 @@ src/retake/quality.py      photo-quality estimator on CLIP features
 src/retake/decision.py     decision layer and cost rule
 src/retake/evaluation.py   metrics of every method on one split
 src/retake/robust.py       corrupted, missing and conflicting inputs
-src/retake/cuebias.py      side experiment
+src/retake/cuebias.py      second setting (satellite damage reports)
 scripts/                   one script per step (see Running)
 notebooks/colab_run.ipynb  the full run on Colab
 tests/                     unit tests and an end-to-end run with a tiny model
