@@ -4,3 +4,16 @@ bata-explosion_00000061_pre.png       # clouds cover about half of the tile and 
 marshall-wildfire_00000068_pre.png    # most of the tile has no image data (black)
 turkey-earthquake_00000180_pre.png    # most of the tile has no image data (black)
 turkey-earthquake_00000179_pre.png    # most of the tile has no image data (black)
+bata-explosion_00000064_pre.png               # clouds or smoke cover most of the tile
+guatemala-volcano_00000025_post.png           # clouds or smoke cover most of the tile
+hurricane-florence_00000389_post.png          # clouds or smoke cover most of the tile
+socal-fire_00001001_pre.png                   # clouds or smoke cover most of the tile
+haiti-earthquake_00000010_pre.png             # more than 30% of the tile has no image data (black)
+hurricane-matthew_00000158_post.png           # more than 30% of the tile has no image data (black)
+hurricane-matthew_00000158_pre.png            # more than 30% of the tile has no image data (black)
+la_palma-volcano_00000592_pre.png             # more than 30% of the tile has no image data (black)
+morocco-earthquake_00000278_pre.png           # more than 30% of the tile has no image data (black)
+turkey-earthquake_00000173_pre.png            # more than 30% of the tile has no image data (black)
+turkey-earthquake_00000174_pre.png            # more than 30% of the tile has no image data (black)
+turkey-earthquake_00000178_pre.png            # more than 30% of the tile has no image data (black)
+turkey-earthquake_00001111_pre.png            # more than 30% of the tile has no image data (black)

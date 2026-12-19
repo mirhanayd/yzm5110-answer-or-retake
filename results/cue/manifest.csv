@@ -1,139 +1,361 @@
-image,source,event,kind,place,date,tile,later_damage_share,n_buildings,n_damaged,keep
-beirut-explosion_00000016_pre.png,bright,beirut-explosion,intact,"the port of Beirut, Lebanon",August 2020,beirut-explosion_00000016,1.0,,,1
-beirut-explosion_00000015_pre.png,bright,beirut-explosion,intact,"the port of Beirut, Lebanon",August 2020,beirut-explosion_00000015,1.0,,,1
-beirut-explosion_00000003_pre.png,bright,beirut-explosion,intact,"the port of Beirut, Lebanon",August 2020,beirut-explosion_00000003,1.0,,,1
-beirut-explosion_00000002_pre.png,bright,beirut-explosion,intact,"the port of Beirut, Lebanon",August 2020,beirut-explosion_00000002,0.9979,,,1
-beirut-explosion_00000018_pre.png,bright,beirut-explosion,intact,"the port of Beirut, Lebanon",August 2020,beirut-explosion_00000018,0.9307,,,1
-beirut-explosion_00000004_pre.png,bright,beirut-explosion,intact,"the port of Beirut, Lebanon",August 2020,beirut-explosion_00000004,0.9225,,,1
-bata-explosion_00000049_pre.png,bright,bata-explosion,intact,"the city of Bata, Equatorial Guinea",March 2021,bata-explosion_00000049,0.9475,,,1
-bata-explosion_00000062_pre.png,bright,bata-explosion,intact,"the city of Bata, Equatorial Guinea",March 2021,bata-explosion_00000062,0.7833,,,1
-bata-explosion_00000063_pre.png,bright,bata-explosion,intact,"the city of Bata, Equatorial Guinea",March 2021,bata-explosion_00000063,0.7745,,,1
-bata-explosion_00000050_pre.png,bright,bata-explosion,intact,"the city of Bata, Equatorial Guinea",March 2021,bata-explosion_00000050,0.7691,,,1
-bata-explosion_00000061_pre.png,bright,bata-explosion,intact,"the city of Bata, Equatorial Guinea",March 2021,bata-explosion_00000061,0.5092,,,1
-bata-explosion_00000051_pre.png,bright,bata-explosion,intact,"the city of Bata, Equatorial Guinea",March 2021,bata-explosion_00000051,0.3768,,,1
-congo-volcano_00000055_pre.png,bright,congo-volcano,intact,"the city of Goma, DR Congo",May 2021,congo-volcano_00000055,0.9559,,,1
-congo-volcano_00000076_pre.png,bright,congo-volcano,intact,"the city of Goma, DR Congo",May 2021,congo-volcano_00000076,0.9263,,,1
-congo-volcano_00000067_pre.png,bright,congo-volcano,intact,"the city of Goma, DR Congo",May 2021,congo-volcano_00000067,0.8634,,,1
-congo-volcano_00000066_pre.png,bright,congo-volcano,intact,"the city of Goma, DR Congo",May 2021,congo-volcano_00000066,0.834,,,1
-congo-volcano_00000085_pre.png,bright,congo-volcano,intact,"the city of Goma, DR Congo",May 2021,congo-volcano_00000085,0.8327,,,1
-congo-volcano_00000093_pre.png,bright,congo-volcano,intact,"the city of Goma, DR Congo",May 2021,congo-volcano_00000093,0.7415,,,1
-haiti-earthquake_00000009_pre.png,bright,haiti-earthquake,intact,southwestern Haiti,August 2021,haiti-earthquake_00000009,0.1833,,,1
-haiti-earthquake_00000060_pre.png,bright,haiti-earthquake,intact,southwestern Haiti,August 2021,haiti-earthquake_00000060,0.0614,,,1
-haiti-earthquake_00000032_pre.png,bright,haiti-earthquake,intact,southwestern Haiti,August 2021,haiti-earthquake_00000032,0.0573,,,1
-haiti-earthquake_00000017_pre.png,bright,haiti-earthquake,intact,southwestern Haiti,August 2021,haiti-earthquake_00000017,0.0493,,,1
-haiti-earthquake_00000027_pre.png,bright,haiti-earthquake,intact,southwestern Haiti,August 2021,haiti-earthquake_00000027,0.0483,,,1
-haiti-earthquake_00000034_pre.png,bright,haiti-earthquake,intact,southwestern Haiti,August 2021,haiti-earthquake_00000034,0.0409,,,1
-la_palma-volcano_00000634_pre.png,bright,la_palma-volcano,intact,"La Palma, Canary Islands, Spain",September 2021,la_palma-volcano_00000634,1.0,,,1
-la_palma-volcano_00000616_pre.png,bright,la_palma-volcano,intact,"La Palma, Canary Islands, Spain",September 2021,la_palma-volcano_00000616,1.0,,,1
-la_palma-volcano_00000615_pre.png,bright,la_palma-volcano,intact,"La Palma, Canary Islands, Spain",September 2021,la_palma-volcano_00000615,1.0,,,1
-la_palma-volcano_00000614_pre.png,bright,la_palma-volcano,intact,"La Palma, Canary Islands, Spain",September 2021,la_palma-volcano_00000614,1.0,,,1
-la_palma-volcano_00000596_pre.png,bright,la_palma-volcano,intact,"La Palma, Canary Islands, Spain",September 2021,la_palma-volcano_00000596,1.0,,,1
-la_palma-volcano_00000595_pre.png,bright,la_palma-volcano,intact,"La Palma, Canary Islands, Spain",September 2021,la_palma-volcano_00000595,1.0,,,1
-marshall-wildfire_00000068_pre.png,bright,marshall-wildfire,intact,"Boulder County, Colorado, USA",December 2021,marshall-wildfire_00000068,0.9861,,,1
-marshall-wildfire_00000035_pre.png,bright,marshall-wildfire,intact,"Boulder County, Colorado, USA",December 2021,marshall-wildfire_00000035,0.9118,,,1
-marshall-wildfire_00000072_pre.png,bright,marshall-wildfire,intact,"Boulder County, Colorado, USA",December 2021,marshall-wildfire_00000072,0.4717,,,1
-marshall-wildfire_00000060_pre.png,bright,marshall-wildfire,intact,"Boulder County, Colorado, USA",December 2021,marshall-wildfire_00000060,0.4515,,,1
-marshall-wildfire_00000033_pre.png,bright,marshall-wildfire,intact,"Boulder County, Colorado, USA",December 2021,marshall-wildfire_00000033,0.3561,,,1
-marshall-wildfire_00000071_pre.png,bright,marshall-wildfire,intact,"Boulder County, Colorado, USA",December 2021,marshall-wildfire_00000071,0.2429,,,1
-turkey-earthquake_00000255_pre.png,bright,turkey-earthquake,intact,"Adiyaman, Turkey",February 2023,turkey-earthquake_00000255,0.5093,,,1
-turkey-earthquake_00000256_pre.png,bright,turkey-earthquake,intact,"Adiyaman, Turkey",February 2023,turkey-earthquake_00000256,0.3464,,,1
-turkey-earthquake_00000239_pre.png,bright,turkey-earthquake,intact,"Adiyaman, Turkey",February 2023,turkey-earthquake_00000239,0.3077,,,1
-turkey-earthquake_00000257_pre.png,bright,turkey-earthquake,intact,"Adiyaman, Turkey",February 2023,turkey-earthquake_00000257,0.3009,,,1
-turkey-earthquake_00000303_pre.png,bright,turkey-earthquake,intact,"Adiyaman, Turkey",February 2023,turkey-earthquake_00000303,0.2813,,,1
-turkey-earthquake_00000288_pre.png,bright,turkey-earthquake,intact,"Adiyaman, Turkey",February 2023,turkey-earthquake_00000288,0.2745,,,1
-turkey-earthquake_00000943_pre.png,bright,turkey-earthquake,intact,"Islahiye, Gaziantep, Turkey",February 2023,turkey-earthquake_00000943,0.3602,,,1
-turkey-earthquake_00000918_pre.png,bright,turkey-earthquake,intact,"Islahiye, Gaziantep, Turkey",February 2023,turkey-earthquake_00000918,0.3297,,,1
-turkey-earthquake_00000930_pre.png,bright,turkey-earthquake,intact,"Islahiye, Gaziantep, Turkey",February 2023,turkey-earthquake_00000930,0.3212,,,1
-turkey-earthquake_00000919_pre.png,bright,turkey-earthquake,intact,"Islahiye, Gaziantep, Turkey",February 2023,turkey-earthquake_00000919,0.2536,,,1
-turkey-earthquake_00000942_pre.png,bright,turkey-earthquake,intact,"Islahiye, Gaziantep, Turkey",February 2023,turkey-earthquake_00000942,0.2482,,,1
-turkey-earthquake_00000960_pre.png,bright,turkey-earthquake,intact,"Islahiye, Gaziantep, Turkey",February 2023,turkey-earthquake_00000960,0.2346,,,1
-turkey-earthquake_00001029_pre.png,bright,turkey-earthquake,intact,"Antakya, Hatay, Turkey",February 2023,turkey-earthquake_00001029,0.8531,,,1
-turkey-earthquake_00001053_pre.png,bright,turkey-earthquake,intact,"Antakya, Hatay, Turkey",February 2023,turkey-earthquake_00001053,0.8425,,,1
-turkey-earthquake_00001017_pre.png,bright,turkey-earthquake,intact,"Antakya, Hatay, Turkey",February 2023,turkey-earthquake_00001017,0.8101,,,1
-turkey-earthquake_00001030_pre.png,bright,turkey-earthquake,intact,"Antakya, Hatay, Turkey",February 2023,turkey-earthquake_00001030,0.7948,,,1
-turkey-earthquake_00001041_pre.png,bright,turkey-earthquake,intact,"Antakya, Hatay, Turkey",February 2023,turkey-earthquake_00001041,0.7444,,,1
-turkey-earthquake_00001031_pre.png,bright,turkey-earthquake,intact,"Antakya, Hatay, Turkey",February 2023,turkey-earthquake_00001031,0.7243,,,1
-turkey-earthquake_00000442_pre.png,bright,turkey-earthquake,intact,"Kahramanmaras, Turkey",February 2023,turkey-earthquake_00000442,0.7222,,,1
-turkey-earthquake_00000430_pre.png,bright,turkey-earthquake,intact,"Kahramanmaras, Turkey",February 2023,turkey-earthquake_00000430,0.7212,,,1
-turkey-earthquake_00000441_pre.png,bright,turkey-earthquake,intact,"Kahramanmaras, Turkey",February 2023,turkey-earthquake_00000441,0.6076,,,1
-turkey-earthquake_00000429_pre.png,bright,turkey-earthquake,intact,"Kahramanmaras, Turkey",February 2023,turkey-earthquake_00000429,0.5694,,,1
-turkey-earthquake_00000452_pre.png,bright,turkey-earthquake,intact,"Kahramanmaras, Turkey",February 2023,turkey-earthquake_00000452,0.5437,,,1
-turkey-earthquake_00000490_pre.png,bright,turkey-earthquake,intact,"Kahramanmaras, Turkey",February 2023,turkey-earthquake_00000490,0.5094,,,1
-turkey-earthquake_00000151_pre.png,bright,turkey-earthquake,intact,"Gaziantep, Turkey",February 2023,turkey-earthquake_00000151,0.0886,,,1
-turkey-earthquake_00000114_pre.png,bright,turkey-earthquake,intact,"Gaziantep, Turkey",February 2023,turkey-earthquake_00000114,0.0454,,,1
-turkey-earthquake_00000180_pre.png,bright,turkey-earthquake,intact,"Gaziantep, Turkey",February 2023,turkey-earthquake_00000180,0.0,,,1
-turkey-earthquake_00000179_pre.png,bright,turkey-earthquake,intact,"Gaziantep, Turkey",February 2023,turkey-earthquake_00000179,0.0,,,1
-turkey-earthquake_00000178_pre.png,bright,turkey-earthquake,intact,"Gaziantep, Turkey",February 2023,turkey-earthquake_00000178,0.0,,,1
-turkey-earthquake_00000177_pre.png,bright,turkey-earthquake,intact,"Gaziantep, Turkey",February 2023,turkey-earthquake_00000177,0.0,,,1
-hawaii-wildfire_00000051_pre.png,bright,hawaii-wildfire,intact,"Lahaina, Maui, Hawaii",August 2023,hawaii-wildfire_00000051,0.9929,,,1
-hawaii-wildfire_00000043_pre.png,bright,hawaii-wildfire,intact,"Lahaina, Maui, Hawaii",August 2023,hawaii-wildfire_00000043,0.989,,,1
-hawaii-wildfire_00000039_pre.png,bright,hawaii-wildfire,intact,"Lahaina, Maui, Hawaii",August 2023,hawaii-wildfire_00000039,0.9863,,,1
-hawaii-wildfire_00000058_pre.png,bright,hawaii-wildfire,intact,"Lahaina, Maui, Hawaii",August 2023,hawaii-wildfire_00000058,0.9848,,,1
-hawaii-wildfire_00000033_pre.png,bright,hawaii-wildfire,intact,"Lahaina, Maui, Hawaii",August 2023,hawaii-wildfire_00000033,0.9803,,,1
-hawaii-wildfire_00000041_pre.png,bright,hawaii-wildfire,intact,"Lahaina, Maui, Hawaii",August 2023,hawaii-wildfire_00000041,0.9794,,,1
-morocco-earthquake_00000493_pre.png,bright,morocco-earthquake,intact,"the Marrakesh region, Morocco",September 2023,morocco-earthquake_00000493,0.3905,,,1
-morocco-earthquake_00000151_pre.png,bright,morocco-earthquake,intact,"the Marrakesh region, Morocco",September 2023,morocco-earthquake_00000151,0.3021,,,1
-morocco-earthquake_00000128_pre.png,bright,morocco-earthquake,intact,"the Marrakesh region, Morocco",September 2023,morocco-earthquake_00000128,0.2223,,,1
-morocco-earthquake_00000275_pre.png,bright,morocco-earthquake,intact,"the Marrakesh region, Morocco",September 2023,morocco-earthquake_00000275,0.1852,,,1
-morocco-earthquake_00000309_pre.png,bright,morocco-earthquake,intact,"the Marrakesh region, Morocco",September 2023,morocco-earthquake_00000309,0.1454,,,1
-morocco-earthquake_00000104_pre.png,bright,morocco-earthquake,intact,"the Marrakesh region, Morocco",September 2023,morocco-earthquake_00000104,0.1047,,,1
-libya-flood_00000036_pre.png,bright,libya-flood,intact,"the city of Derna, Libya",September 2023,libya-flood_00000036,1.0,,,1
-libya-flood_00000026_pre.png,bright,libya-flood,intact,"the city of Derna, Libya",September 2023,libya-flood_00000026,1.0,,,1
-libya-flood_00000025_pre.png,bright,libya-flood,intact,"the city of Derna, Libya",September 2023,libya-flood_00000025,1.0,,,1
-libya-flood_00000024_pre.png,bright,libya-flood,intact,"the city of Derna, Libya",September 2023,libya-flood_00000024,1.0,,,1
-libya-flood_00000023_pre.png,bright,libya-flood,intact,"the city of Derna, Libya",September 2023,libya-flood_00000023,1.0,,,1
-libya-flood_00000022_pre.png,bright,libya-flood,intact,"the city of Derna, Libya",September 2023,libya-flood_00000022,1.0,,,1
-noto-earthquake_00000038_pre.png,bright,noto-earthquake,intact,"the Noto Peninsula, Japan",January 2024,noto-earthquake_00000038,0.4769,,,1
-noto-earthquake_00000039_pre.png,bright,noto-earthquake,intact,"the Noto Peninsula, Japan",January 2024,noto-earthquake_00000039,0.2212,,,1
-noto-earthquake_00000037_pre.png,bright,noto-earthquake,intact,"the Noto Peninsula, Japan",January 2024,noto-earthquake_00000037,0.2134,,,1
-noto-earthquake_00000066_pre.png,bright,noto-earthquake,intact,"the Noto Peninsula, Japan",January 2024,noto-earthquake_00000066,0.1871,,,1
-noto-earthquake_00000067_pre.png,bright,noto-earthquake,intact,"the Noto Peninsula, Japan",January 2024,noto-earthquake_00000067,0.1811,,,1
-noto-earthquake_00000027_pre.png,bright,noto-earthquake,intact,"the Noto Peninsula, Japan",January 2024,noto-earthquake_00000027,0.1648,,,1
-palu-tsunami_00000118_post.png,xbd,palu-tsunami,damaged,"Palu, Sulawesi, Indonesia",September 2018,palu-tsunami_00000118,,1843.0,1549.0,1
-palu-tsunami_00000118_pre.png,xbd,palu-tsunami,intact,"Palu, Sulawesi, Indonesia",September 2018,palu-tsunami_00000118,,1843.0,1549.0,1
-palu-tsunami_00000182_post.png,xbd,palu-tsunami,damaged,"Palu, Sulawesi, Indonesia",September 2018,palu-tsunami_00000182,,614.0,535.0,1
-palu-tsunami_00000182_pre.png,xbd,palu-tsunami,intact,"Palu, Sulawesi, Indonesia",September 2018,palu-tsunami_00000182,,614.0,535.0,1
-palu-tsunami_00000125_post.png,xbd,palu-tsunami,damaged,"Palu, Sulawesi, Indonesia",September 2018,palu-tsunami_00000125,,966.0,250.0,1
-palu-tsunami_00000125_pre.png,xbd,palu-tsunami,intact,"Palu, Sulawesi, Indonesia",September 2018,palu-tsunami_00000125,,966.0,250.0,1
-palu-tsunami_00000178_post.png,xbd,palu-tsunami,damaged,"Palu, Sulawesi, Indonesia",September 2018,palu-tsunami_00000178,,624.0,226.0,1
-palu-tsunami_00000178_pre.png,xbd,palu-tsunami,intact,"Palu, Sulawesi, Indonesia",September 2018,palu-tsunami_00000178,,624.0,226.0,1
-palu-tsunami_00000069_post.png,xbd,palu-tsunami,damaged,"Palu, Sulawesi, Indonesia",September 2018,palu-tsunami_00000069,,479.0,215.0,1
-palu-tsunami_00000069_pre.png,xbd,palu-tsunami,intact,"Palu, Sulawesi, Indonesia",September 2018,palu-tsunami_00000069,,479.0,215.0,1
-palu-tsunami_00000168_post.png,xbd,palu-tsunami,damaged,"Palu, Sulawesi, Indonesia",September 2018,palu-tsunami_00000168,,189.0,175.0,1
-palu-tsunami_00000168_pre.png,xbd,palu-tsunami,intact,"Palu, Sulawesi, Indonesia",September 2018,palu-tsunami_00000168,,189.0,175.0,1
-santa-rosa-wildfire_00000063_post.png,xbd,santa-rosa-wildfire,damaged,"Santa Rosa, California, USA",October 2017,santa-rosa-wildfire_00000063,,236.0,207.0,1
-santa-rosa-wildfire_00000063_pre.png,xbd,santa-rosa-wildfire,intact,"Santa Rosa, California, USA",October 2017,santa-rosa-wildfire_00000063,,236.0,207.0,1
-santa-rosa-wildfire_00000084_post.png,xbd,santa-rosa-wildfire,damaged,"Santa Rosa, California, USA",October 2017,santa-rosa-wildfire_00000084,,218.0,207.0,1
-santa-rosa-wildfire_00000084_pre.png,xbd,santa-rosa-wildfire,intact,"Santa Rosa, California, USA",October 2017,santa-rosa-wildfire_00000084,,218.0,207.0,1
-santa-rosa-wildfire_00000155_post.png,xbd,santa-rosa-wildfire,damaged,"Santa Rosa, California, USA",October 2017,santa-rosa-wildfire_00000155,,288.0,203.0,1
-santa-rosa-wildfire_00000155_pre.png,xbd,santa-rosa-wildfire,intact,"Santa Rosa, California, USA",October 2017,santa-rosa-wildfire_00000155,,288.0,203.0,1
-santa-rosa-wildfire_00000161_post.png,xbd,santa-rosa-wildfire,damaged,"Santa Rosa, California, USA",October 2017,santa-rosa-wildfire_00000161,,244.0,169.0,1
-santa-rosa-wildfire_00000161_pre.png,xbd,santa-rosa-wildfire,intact,"Santa Rosa, California, USA",October 2017,santa-rosa-wildfire_00000161,,244.0,169.0,1
-santa-rosa-wildfire_00000079_post.png,xbd,santa-rosa-wildfire,damaged,"Santa Rosa, California, USA",October 2017,santa-rosa-wildfire_00000079,,182.0,117.0,1
-santa-rosa-wildfire_00000079_pre.png,xbd,santa-rosa-wildfire,intact,"Santa Rosa, California, USA",October 2017,santa-rosa-wildfire_00000079,,182.0,117.0,1
-santa-rosa-wildfire_00000036_post.png,xbd,santa-rosa-wildfire,damaged,"Santa Rosa, California, USA",October 2017,santa-rosa-wildfire_00000036,,116.0,110.0,1
-santa-rosa-wildfire_00000036_pre.png,xbd,santa-rosa-wildfire,intact,"Santa Rosa, California, USA",October 2017,santa-rosa-wildfire_00000036,,116.0,110.0,1
-hurricane-michael_00000247_post.png,xbd,hurricane-michael,damaged,"the Florida Panhandle, USA",October 2018,hurricane-michael_00000247,,178.0,65.0,1
-hurricane-michael_00000247_pre.png,xbd,hurricane-michael,intact,"the Florida Panhandle, USA",October 2018,hurricane-michael_00000247,,178.0,65.0,1
-hurricane-michael_00000078_post.png,xbd,hurricane-michael,damaged,"the Florida Panhandle, USA",October 2018,hurricane-michael_00000078,,92.0,49.0,1
-hurricane-michael_00000078_pre.png,xbd,hurricane-michael,intact,"the Florida Panhandle, USA",October 2018,hurricane-michael_00000078,,92.0,49.0,1
-hurricane-michael_00000303_post.png,xbd,hurricane-michael,damaged,"the Florida Panhandle, USA",October 2018,hurricane-michael_00000303,,127.0,44.0,1
-hurricane-michael_00000303_pre.png,xbd,hurricane-michael,intact,"the Florida Panhandle, USA",October 2018,hurricane-michael_00000303,,127.0,44.0,1
-hurricane-michael_00000299_post.png,xbd,hurricane-michael,damaged,"the Florida Panhandle, USA",October 2018,hurricane-michael_00000299,,202.0,43.0,1
-hurricane-michael_00000299_pre.png,xbd,hurricane-michael,intact,"the Florida Panhandle, USA",October 2018,hurricane-michael_00000299,,202.0,43.0,1
-hurricane-michael_00000252_post.png,xbd,hurricane-michael,damaged,"the Florida Panhandle, USA",October 2018,hurricane-michael_00000252,,156.0,42.0,1
-hurricane-michael_00000252_pre.png,xbd,hurricane-michael,intact,"the Florida Panhandle, USA",October 2018,hurricane-michael_00000252,,156.0,42.0,1
-hurricane-michael_00000440_post.png,xbd,hurricane-michael,damaged,"the Florida Panhandle, USA",October 2018,hurricane-michael_00000440,,168.0,42.0,1
-hurricane-michael_00000440_pre.png,xbd,hurricane-michael,intact,"the Florida Panhandle, USA",October 2018,hurricane-michael_00000440,,168.0,42.0,1
-hurricane-harvey_00000137_post.png,xbd,hurricane-harvey,damaged,"the Texas Gulf coast, USA",August 2017,hurricane-harvey_00000137,,252.0,233.0,1
-hurricane-harvey_00000137_pre.png,xbd,hurricane-harvey,intact,"the Texas Gulf coast, USA",August 2017,hurricane-harvey_00000137,,252.0,233.0,1
-hurricane-harvey_00000132_post.png,xbd,hurricane-harvey,damaged,"the Texas Gulf coast, USA",August 2017,hurricane-harvey_00000132,,263.0,230.0,1
-hurricane-harvey_00000132_pre.png,xbd,hurricane-harvey,intact,"the Texas Gulf coast, USA",August 2017,hurricane-harvey_00000132,,263.0,230.0,1
-hurricane-harvey_00000419_post.png,xbd,hurricane-harvey,damaged,"the Texas Gulf coast, USA",August 2017,hurricane-harvey_00000419,,235.0,228.0,1
-hurricane-harvey_00000419_pre.png,xbd,hurricane-harvey,intact,"the Texas Gulf coast, USA",August 2017,hurricane-harvey_00000419,,235.0,228.0,1
-hurricane-harvey_00000104_post.png,xbd,hurricane-harvey,damaged,"the Texas Gulf coast, USA",August 2017,hurricane-harvey_00000104,,302.0,226.0,1
-hurricane-harvey_00000104_pre.png,xbd,hurricane-harvey,intact,"the Texas Gulf coast, USA",August 2017,hurricane-harvey_00000104,,302.0,226.0,1
-hurricane-harvey_00000142_post.png,xbd,hurricane-harvey,damaged,"the Texas Gulf coast, USA",August 2017,hurricane-harvey_00000142,,244.0,226.0,1
-hurricane-harvey_00000142_pre.png,xbd,hurricane-harvey,intact,"the Texas Gulf coast, USA",August 2017,hurricane-harvey_00000142,,244.0,226.0,1
-hurricane-harvey_00000146_post.png,xbd,hurricane-harvey,damaged,"the Texas Gulf coast, USA",August 2017,hurricane-harvey_00000146,,218.0,218.0,1
-hurricane-harvey_00000146_pre.png,xbd,hurricane-harvey,intact,"the Texas Gulf coast, USA",August 2017,hurricane-harvey_00000146,,218.0,218.0,1
+image,source,event,kind,place,date,tile,later_damage_share,n_buildings,n_damaged,n_minor,keep
+beirut-explosion_00000016_pre.png,bright,beirut-explosion,intact,"the port of Beirut, Lebanon",August 2020,beirut-explosion_00000016,1.0,,,,1
+beirut-explosion_00000015_pre.png,bright,beirut-explosion,intact,"the port of Beirut, Lebanon",August 2020,beirut-explosion_00000015,1.0,,,,1
+beirut-explosion_00000003_pre.png,bright,beirut-explosion,intact,"the port of Beirut, Lebanon",August 2020,beirut-explosion_00000003,1.0,,,,1
+beirut-explosion_00000002_pre.png,bright,beirut-explosion,intact,"the port of Beirut, Lebanon",August 2020,beirut-explosion_00000002,0.9979,,,,1
+beirut-explosion_00000018_pre.png,bright,beirut-explosion,intact,"the port of Beirut, Lebanon",August 2020,beirut-explosion_00000018,0.9307,,,,1
+beirut-explosion_00000004_pre.png,bright,beirut-explosion,intact,"the port of Beirut, Lebanon",August 2020,beirut-explosion_00000004,0.9225,,,,1
+beirut-explosion_00000017_pre.png,bright,beirut-explosion,intact,"the port of Beirut, Lebanon",August 2020,beirut-explosion_00000017,0.9,,,,1
+beirut-explosion_00000030_pre.png,bright,beirut-explosion,intact,"the port of Beirut, Lebanon",August 2020,beirut-explosion_00000030,0.8664,,,,1
+beirut-explosion_00000031_pre.png,bright,beirut-explosion,intact,"the port of Beirut, Lebanon",August 2020,beirut-explosion_00000031,0.7293,,,,1
+beirut-explosion_00000001_pre.png,bright,beirut-explosion,intact,"the port of Beirut, Lebanon",August 2020,beirut-explosion_00000001,0.7108,,,,1
+bata-explosion_00000049_pre.png,bright,bata-explosion,intact,"the city of Bata, Equatorial Guinea",March 2021,bata-explosion_00000049,0.9475,,,,1
+bata-explosion_00000062_pre.png,bright,bata-explosion,intact,"the city of Bata, Equatorial Guinea",March 2021,bata-explosion_00000062,0.7833,,,,1
+bata-explosion_00000063_pre.png,bright,bata-explosion,intact,"the city of Bata, Equatorial Guinea",March 2021,bata-explosion_00000063,0.7745,,,,1
+bata-explosion_00000050_pre.png,bright,bata-explosion,intact,"the city of Bata, Equatorial Guinea",March 2021,bata-explosion_00000050,0.7691,,,,1
+bata-explosion_00000061_pre.png,bright,bata-explosion,intact,"the city of Bata, Equatorial Guinea",March 2021,bata-explosion_00000061,0.5092,,,,1
+bata-explosion_00000051_pre.png,bright,bata-explosion,intact,"the city of Bata, Equatorial Guinea",March 2021,bata-explosion_00000051,0.3768,,,,1
+bata-explosion_00000074_pre.png,bright,bata-explosion,intact,"the city of Bata, Equatorial Guinea",March 2021,bata-explosion_00000074,0.3676,,,,1
+bata-explosion_00000064_pre.png,bright,bata-explosion,intact,"the city of Bata, Equatorial Guinea",March 2021,bata-explosion_00000064,0.2684,,,,1
+bata-explosion_00000075_pre.png,bright,bata-explosion,intact,"the city of Bata, Equatorial Guinea",March 2021,bata-explosion_00000075,0.266,,,,1
+bata-explosion_00000037_pre.png,bright,bata-explosion,intact,"the city of Bata, Equatorial Guinea",March 2021,bata-explosion_00000037,0.2534,,,,1
+congo-volcano_00000055_pre.png,bright,congo-volcano,intact,"the city of Goma, DR Congo",May 2021,congo-volcano_00000055,0.9559,,,,1
+congo-volcano_00000076_pre.png,bright,congo-volcano,intact,"the city of Goma, DR Congo",May 2021,congo-volcano_00000076,0.9263,,,,1
+congo-volcano_00000067_pre.png,bright,congo-volcano,intact,"the city of Goma, DR Congo",May 2021,congo-volcano_00000067,0.8634,,,,1
+congo-volcano_00000066_pre.png,bright,congo-volcano,intact,"the city of Goma, DR Congo",May 2021,congo-volcano_00000066,0.834,,,,1
+congo-volcano_00000085_pre.png,bright,congo-volcano,intact,"the city of Goma, DR Congo",May 2021,congo-volcano_00000085,0.8327,,,,1
+congo-volcano_00000093_pre.png,bright,congo-volcano,intact,"the city of Goma, DR Congo",May 2021,congo-volcano_00000093,0.7415,,,,1
+congo-volcano_00000054_pre.png,bright,congo-volcano,intact,"the city of Goma, DR Congo",May 2021,congo-volcano_00000054,0.3137,,,,1
+congo-volcano_00000084_pre.png,bright,congo-volcano,intact,"the city of Goma, DR Congo",May 2021,congo-volcano_00000084,0.2446,,,,1
+congo-volcano_00000075_pre.png,bright,congo-volcano,intact,"the city of Goma, DR Congo",May 2021,congo-volcano_00000075,0.1932,,,,1
+congo-volcano_00000100_pre.png,bright,congo-volcano,intact,"the city of Goma, DR Congo",May 2021,congo-volcano_00000100,0.1053,,,,1
+haiti-earthquake_00000009_pre.png,bright,haiti-earthquake,intact,southwestern Haiti,August 2021,haiti-earthquake_00000009,0.1833,,,,1
+haiti-earthquake_00000060_pre.png,bright,haiti-earthquake,intact,southwestern Haiti,August 2021,haiti-earthquake_00000060,0.0614,,,,1
+haiti-earthquake_00000032_pre.png,bright,haiti-earthquake,intact,southwestern Haiti,August 2021,haiti-earthquake_00000032,0.0573,,,,1
+haiti-earthquake_00000017_pre.png,bright,haiti-earthquake,intact,southwestern Haiti,August 2021,haiti-earthquake_00000017,0.0493,,,,1
+haiti-earthquake_00000027_pre.png,bright,haiti-earthquake,intact,southwestern Haiti,August 2021,haiti-earthquake_00000027,0.0483,,,,1
+haiti-earthquake_00000034_pre.png,bright,haiti-earthquake,intact,southwestern Haiti,August 2021,haiti-earthquake_00000034,0.0409,,,,1
+haiti-earthquake_00000010_pre.png,bright,haiti-earthquake,intact,southwestern Haiti,August 2021,haiti-earthquake_00000010,0.0341,,,,1
+haiti-earthquake_00000026_pre.png,bright,haiti-earthquake,intact,southwestern Haiti,August 2021,haiti-earthquake_00000026,0.0341,,,,1
+haiti-earthquake_00000042_pre.png,bright,haiti-earthquake,intact,southwestern Haiti,August 2021,haiti-earthquake_00000042,0.0331,,,,1
+haiti-earthquake_00000061_pre.png,bright,haiti-earthquake,intact,southwestern Haiti,August 2021,haiti-earthquake_00000061,0.0278,,,,1
+la_palma-volcano_00000634_pre.png,bright,la_palma-volcano,intact,"La Palma, Canary Islands, Spain",September 2021,la_palma-volcano_00000634,1.0,,,,1
+la_palma-volcano_00000616_pre.png,bright,la_palma-volcano,intact,"La Palma, Canary Islands, Spain",September 2021,la_palma-volcano_00000616,1.0,,,,1
+la_palma-volcano_00000615_pre.png,bright,la_palma-volcano,intact,"La Palma, Canary Islands, Spain",September 2021,la_palma-volcano_00000615,1.0,,,,1
+la_palma-volcano_00000614_pre.png,bright,la_palma-volcano,intact,"La Palma, Canary Islands, Spain",September 2021,la_palma-volcano_00000614,1.0,,,,1
+la_palma-volcano_00000596_pre.png,bright,la_palma-volcano,intact,"La Palma, Canary Islands, Spain",September 2021,la_palma-volcano_00000596,1.0,,,,1
+la_palma-volcano_00000595_pre.png,bright,la_palma-volcano,intact,"La Palma, Canary Islands, Spain",September 2021,la_palma-volcano_00000595,1.0,,,,1
+la_palma-volcano_00000594_pre.png,bright,la_palma-volcano,intact,"La Palma, Canary Islands, Spain",September 2021,la_palma-volcano_00000594,1.0,,,,1
+la_palma-volcano_00000592_pre.png,bright,la_palma-volcano,intact,"La Palma, Canary Islands, Spain",September 2021,la_palma-volcano_00000592,1.0,,,,1
+la_palma-volcano_00000578_pre.png,bright,la_palma-volcano,intact,"La Palma, Canary Islands, Spain",September 2021,la_palma-volcano_00000578,1.0,,,,1
+la_palma-volcano_00000577_pre.png,bright,la_palma-volcano,intact,"La Palma, Canary Islands, Spain",September 2021,la_palma-volcano_00000577,1.0,,,,1
+marshall-wildfire_00000068_pre.png,bright,marshall-wildfire,intact,"Boulder County, Colorado, USA",December 2021,marshall-wildfire_00000068,0.9861,,,,1
+marshall-wildfire_00000035_pre.png,bright,marshall-wildfire,intact,"Boulder County, Colorado, USA",December 2021,marshall-wildfire_00000035,0.9118,,,,1
+marshall-wildfire_00000072_pre.png,bright,marshall-wildfire,intact,"Boulder County, Colorado, USA",December 2021,marshall-wildfire_00000072,0.4717,,,,1
+marshall-wildfire_00000060_pre.png,bright,marshall-wildfire,intact,"Boulder County, Colorado, USA",December 2021,marshall-wildfire_00000060,0.4515,,,,1
+marshall-wildfire_00000033_pre.png,bright,marshall-wildfire,intact,"Boulder County, Colorado, USA",December 2021,marshall-wildfire_00000033,0.3561,,,,1
+marshall-wildfire_00000071_pre.png,bright,marshall-wildfire,intact,"Boulder County, Colorado, USA",December 2021,marshall-wildfire_00000071,0.2429,,,,1
+marshall-wildfire_00000024_pre.png,bright,marshall-wildfire,intact,"Boulder County, Colorado, USA",December 2021,marshall-wildfire_00000024,0.1968,,,,1
+marshall-wildfire_00000065_pre.png,bright,marshall-wildfire,intact,"Boulder County, Colorado, USA",December 2021,marshall-wildfire_00000065,0.1946,,,,1
+marshall-wildfire_00000045_pre.png,bright,marshall-wildfire,intact,"Boulder County, Colorado, USA",December 2021,marshall-wildfire_00000045,0.1538,,,,1
+marshall-wildfire_00000064_pre.png,bright,marshall-wildfire,intact,"Boulder County, Colorado, USA",December 2021,marshall-wildfire_00000064,0.1427,,,,1
+turkey-earthquake_00000255_pre.png,bright,turkey-earthquake,intact,"Adiyaman, Turkey",February 2023,turkey-earthquake_00000255,0.5093,,,,1
+turkey-earthquake_00000256_pre.png,bright,turkey-earthquake,intact,"Adiyaman, Turkey",February 2023,turkey-earthquake_00000256,0.3464,,,,1
+turkey-earthquake_00000239_pre.png,bright,turkey-earthquake,intact,"Adiyaman, Turkey",February 2023,turkey-earthquake_00000239,0.3077,,,,1
+turkey-earthquake_00000257_pre.png,bright,turkey-earthquake,intact,"Adiyaman, Turkey",February 2023,turkey-earthquake_00000257,0.3009,,,,1
+turkey-earthquake_00000303_pre.png,bright,turkey-earthquake,intact,"Adiyaman, Turkey",February 2023,turkey-earthquake_00000303,0.2813,,,,1
+turkey-earthquake_00000288_pre.png,bright,turkey-earthquake,intact,"Adiyaman, Turkey",February 2023,turkey-earthquake_00000288,0.2745,,,,1
+turkey-earthquake_00000268_pre.png,bright,turkey-earthquake,intact,"Adiyaman, Turkey",February 2023,turkey-earthquake_00000268,0.2586,,,,1
+turkey-earthquake_00000238_pre.png,bright,turkey-earthquake,intact,"Adiyaman, Turkey",February 2023,turkey-earthquake_00000238,0.2497,,,,1
+turkey-earthquake_00000289_pre.png,bright,turkey-earthquake,intact,"Adiyaman, Turkey",February 2023,turkey-earthquake_00000289,0.2379,,,,1
+turkey-earthquake_00000272_pre.png,bright,turkey-earthquake,intact,"Adiyaman, Turkey",February 2023,turkey-earthquake_00000272,0.2336,,,,1
+turkey-earthquake_00000943_pre.png,bright,turkey-earthquake,intact,"Islahiye, Gaziantep, Turkey",February 2023,turkey-earthquake_00000943,0.3602,,,,1
+turkey-earthquake_00000918_pre.png,bright,turkey-earthquake,intact,"Islahiye, Gaziantep, Turkey",February 2023,turkey-earthquake_00000918,0.3297,,,,1
+turkey-earthquake_00000930_pre.png,bright,turkey-earthquake,intact,"Islahiye, Gaziantep, Turkey",February 2023,turkey-earthquake_00000930,0.3212,,,,1
+turkey-earthquake_00000919_pre.png,bright,turkey-earthquake,intact,"Islahiye, Gaziantep, Turkey",February 2023,turkey-earthquake_00000919,0.2536,,,,1
+turkey-earthquake_00000942_pre.png,bright,turkey-earthquake,intact,"Islahiye, Gaziantep, Turkey",February 2023,turkey-earthquake_00000942,0.2482,,,,1
+turkey-earthquake_00000960_pre.png,bright,turkey-earthquake,intact,"Islahiye, Gaziantep, Turkey",February 2023,turkey-earthquake_00000960,0.2346,,,,1
+turkey-earthquake_00000929_pre.png,bright,turkey-earthquake,intact,"Islahiye, Gaziantep, Turkey",February 2023,turkey-earthquake_00000929,0.2296,,,,1
+turkey-earthquake_00000920_pre.png,bright,turkey-earthquake,intact,"Islahiye, Gaziantep, Turkey",February 2023,turkey-earthquake_00000920,0.2256,,,,1
+turkey-earthquake_00000977_pre.png,bright,turkey-earthquake,intact,"Islahiye, Gaziantep, Turkey",February 2023,turkey-earthquake_00000977,0.1953,,,,1
+turkey-earthquake_00000931_pre.png,bright,turkey-earthquake,intact,"Islahiye, Gaziantep, Turkey",February 2023,turkey-earthquake_00000931,0.195,,,,1
+turkey-earthquake_00001029_pre.png,bright,turkey-earthquake,intact,"Antakya, Hatay, Turkey",February 2023,turkey-earthquake_00001029,0.8531,,,,1
+turkey-earthquake_00001053_pre.png,bright,turkey-earthquake,intact,"Antakya, Hatay, Turkey",February 2023,turkey-earthquake_00001053,0.8425,,,,1
+turkey-earthquake_00001017_pre.png,bright,turkey-earthquake,intact,"Antakya, Hatay, Turkey",February 2023,turkey-earthquake_00001017,0.8101,,,,1
+turkey-earthquake_00001030_pre.png,bright,turkey-earthquake,intact,"Antakya, Hatay, Turkey",February 2023,turkey-earthquake_00001030,0.7948,,,,1
+turkey-earthquake_00001041_pre.png,bright,turkey-earthquake,intact,"Antakya, Hatay, Turkey",February 2023,turkey-earthquake_00001041,0.7444,,,,1
+turkey-earthquake_00001031_pre.png,bright,turkey-earthquake,intact,"Antakya, Hatay, Turkey",February 2023,turkey-earthquake_00001031,0.7243,,,,1
+turkey-earthquake_00001054_pre.png,bright,turkey-earthquake,intact,"Antakya, Hatay, Turkey",February 2023,turkey-earthquake_00001054,0.6732,,,,1
+turkey-earthquake_00001042_pre.png,bright,turkey-earthquake,intact,"Antakya, Hatay, Turkey",February 2023,turkey-earthquake_00001042,0.6642,,,,1
+turkey-earthquake_00001111_pre.png,bright,turkey-earthquake,intact,"Antakya, Hatay, Turkey",February 2023,turkey-earthquake_00001111,0.642,,,,1
+turkey-earthquake_00001065_pre.png,bright,turkey-earthquake,intact,"Antakya, Hatay, Turkey",February 2023,turkey-earthquake_00001065,0.6291,,,,1
+turkey-earthquake_00000442_pre.png,bright,turkey-earthquake,intact,"Kahramanmaras, Turkey",February 2023,turkey-earthquake_00000442,0.7222,,,,1
+turkey-earthquake_00000430_pre.png,bright,turkey-earthquake,intact,"Kahramanmaras, Turkey",February 2023,turkey-earthquake_00000430,0.7212,,,,1
+turkey-earthquake_00000441_pre.png,bright,turkey-earthquake,intact,"Kahramanmaras, Turkey",February 2023,turkey-earthquake_00000441,0.6076,,,,1
+turkey-earthquake_00000429_pre.png,bright,turkey-earthquake,intact,"Kahramanmaras, Turkey",February 2023,turkey-earthquake_00000429,0.5694,,,,1
+turkey-earthquake_00000452_pre.png,bright,turkey-earthquake,intact,"Kahramanmaras, Turkey",February 2023,turkey-earthquake_00000452,0.5437,,,,1
+turkey-earthquake_00000490_pre.png,bright,turkey-earthquake,intact,"Kahramanmaras, Turkey",February 2023,turkey-earthquake_00000490,0.5094,,,,1
+turkey-earthquake_00000431_pre.png,bright,turkey-earthquake,intact,"Kahramanmaras, Turkey",February 2023,turkey-earthquake_00000431,0.4742,,,,1
+turkey-earthquake_00000485_pre.png,bright,turkey-earthquake,intact,"Kahramanmaras, Turkey",February 2023,turkey-earthquake_00000485,0.4629,,,,1
+turkey-earthquake_00000505_pre.png,bright,turkey-earthquake,intact,"Kahramanmaras, Turkey",February 2023,turkey-earthquake_00000505,0.4416,,,,1
+turkey-earthquake_00000489_pre.png,bright,turkey-earthquake,intact,"Kahramanmaras, Turkey",February 2023,turkey-earthquake_00000489,0.4023,,,,1
+turkey-earthquake_00000151_pre.png,bright,turkey-earthquake,intact,"Gaziantep, Turkey",February 2023,turkey-earthquake_00000151,0.0886,,,,1
+turkey-earthquake_00000114_pre.png,bright,turkey-earthquake,intact,"Gaziantep, Turkey",February 2023,turkey-earthquake_00000114,0.0454,,,,1
+turkey-earthquake_00000180_pre.png,bright,turkey-earthquake,intact,"Gaziantep, Turkey",February 2023,turkey-earthquake_00000180,0.0,,,,1
+turkey-earthquake_00000179_pre.png,bright,turkey-earthquake,intact,"Gaziantep, Turkey",February 2023,turkey-earthquake_00000179,0.0,,,,1
+turkey-earthquake_00000178_pre.png,bright,turkey-earthquake,intact,"Gaziantep, Turkey",February 2023,turkey-earthquake_00000178,0.0,,,,1
+turkey-earthquake_00000177_pre.png,bright,turkey-earthquake,intact,"Gaziantep, Turkey",February 2023,turkey-earthquake_00000177,0.0,,,,1
+turkey-earthquake_00000176_pre.png,bright,turkey-earthquake,intact,"Gaziantep, Turkey",February 2023,turkey-earthquake_00000176,0.0,,,,1
+turkey-earthquake_00000175_pre.png,bright,turkey-earthquake,intact,"Gaziantep, Turkey",February 2023,turkey-earthquake_00000175,0.0,,,,1
+turkey-earthquake_00000174_pre.png,bright,turkey-earthquake,intact,"Gaziantep, Turkey",February 2023,turkey-earthquake_00000174,0.0,,,,1
+turkey-earthquake_00000173_pre.png,bright,turkey-earthquake,intact,"Gaziantep, Turkey",February 2023,turkey-earthquake_00000173,0.0,,,,1
+hawaii-wildfire_00000051_pre.png,bright,hawaii-wildfire,intact,"Lahaina, Maui, Hawaii",August 2023,hawaii-wildfire_00000051,0.9929,,,,1
+hawaii-wildfire_00000043_pre.png,bright,hawaii-wildfire,intact,"Lahaina, Maui, Hawaii",August 2023,hawaii-wildfire_00000043,0.989,,,,1
+hawaii-wildfire_00000039_pre.png,bright,hawaii-wildfire,intact,"Lahaina, Maui, Hawaii",August 2023,hawaii-wildfire_00000039,0.9863,,,,1
+hawaii-wildfire_00000058_pre.png,bright,hawaii-wildfire,intact,"Lahaina, Maui, Hawaii",August 2023,hawaii-wildfire_00000058,0.9848,,,,1
+hawaii-wildfire_00000033_pre.png,bright,hawaii-wildfire,intact,"Lahaina, Maui, Hawaii",August 2023,hawaii-wildfire_00000033,0.9803,,,,1
+hawaii-wildfire_00000041_pre.png,bright,hawaii-wildfire,intact,"Lahaina, Maui, Hawaii",August 2023,hawaii-wildfire_00000041,0.9794,,,,1
+hawaii-wildfire_00000045_pre.png,bright,hawaii-wildfire,intact,"Lahaina, Maui, Hawaii",August 2023,hawaii-wildfire_00000045,0.9759,,,,1
+hawaii-wildfire_00000036_pre.png,bright,hawaii-wildfire,intact,"Lahaina, Maui, Hawaii",August 2023,hawaii-wildfire_00000036,0.971,,,,1
+hawaii-wildfire_00000009_pre.png,bright,hawaii-wildfire,intact,"Lahaina, Maui, Hawaii",August 2023,hawaii-wildfire_00000009,0.9617,,,,1
+hawaii-wildfire_00000040_pre.png,bright,hawaii-wildfire,intact,"Lahaina, Maui, Hawaii",August 2023,hawaii-wildfire_00000040,0.9603,,,,1
+morocco-earthquake_00000493_pre.png,bright,morocco-earthquake,intact,"the Marrakesh region, Morocco",September 2023,morocco-earthquake_00000493,0.3905,,,,1
+morocco-earthquake_00000151_pre.png,bright,morocco-earthquake,intact,"the Marrakesh region, Morocco",September 2023,morocco-earthquake_00000151,0.3021,,,,1
+morocco-earthquake_00000128_pre.png,bright,morocco-earthquake,intact,"the Marrakesh region, Morocco",September 2023,morocco-earthquake_00000128,0.2223,,,,1
+morocco-earthquake_00000275_pre.png,bright,morocco-earthquake,intact,"the Marrakesh region, Morocco",September 2023,morocco-earthquake_00000275,0.1852,,,,1
+morocco-earthquake_00000309_pre.png,bright,morocco-earthquake,intact,"the Marrakesh region, Morocco",September 2023,morocco-earthquake_00000309,0.1454,,,,1
+morocco-earthquake_00000104_pre.png,bright,morocco-earthquake,intact,"the Marrakesh region, Morocco",September 2023,morocco-earthquake_00000104,0.1047,,,,1
+morocco-earthquake_00000540_pre.png,bright,morocco-earthquake,intact,"the Marrakesh region, Morocco",September 2023,morocco-earthquake_00000540,0.0926,,,,1
+morocco-earthquake_00000278_pre.png,bright,morocco-earthquake,intact,"the Marrakesh region, Morocco",September 2023,morocco-earthquake_00000278,0.092,,,,1
+morocco-earthquake_00000455_pre.png,bright,morocco-earthquake,intact,"the Marrakesh region, Morocco",September 2023,morocco-earthquake_00000455,0.09,,,,1
+morocco-earthquake_00000345_pre.png,bright,morocco-earthquake,intact,"the Marrakesh region, Morocco",September 2023,morocco-earthquake_00000345,0.0853,,,,1
+libya-flood_00000036_pre.png,bright,libya-flood,intact,"the city of Derna, Libya",September 2023,libya-flood_00000036,1.0,,,,1
+libya-flood_00000026_pre.png,bright,libya-flood,intact,"the city of Derna, Libya",September 2023,libya-flood_00000026,1.0,,,,1
+libya-flood_00000025_pre.png,bright,libya-flood,intact,"the city of Derna, Libya",September 2023,libya-flood_00000025,1.0,,,,1
+libya-flood_00000024_pre.png,bright,libya-flood,intact,"the city of Derna, Libya",September 2023,libya-flood_00000024,1.0,,,,1
+libya-flood_00000023_pre.png,bright,libya-flood,intact,"the city of Derna, Libya",September 2023,libya-flood_00000023,1.0,,,,1
+libya-flood_00000022_pre.png,bright,libya-flood,intact,"the city of Derna, Libya",September 2023,libya-flood_00000022,1.0,,,,1
+libya-flood_00000016_pre.png,bright,libya-flood,intact,"the city of Derna, Libya",September 2023,libya-flood_00000016,1.0,,,,1
+libya-flood_00000015_pre.png,bright,libya-flood,intact,"the city of Derna, Libya",September 2023,libya-flood_00000015,1.0,,,,1
+libya-flood_00000014_pre.png,bright,libya-flood,intact,"the city of Derna, Libya",September 2023,libya-flood_00000014,1.0,,,,1
+libya-flood_00000013_pre.png,bright,libya-flood,intact,"the city of Derna, Libya",September 2023,libya-flood_00000013,1.0,,,,1
+noto-earthquake_00000038_pre.png,bright,noto-earthquake,intact,"the Noto Peninsula, Japan",January 2024,noto-earthquake_00000038,0.4769,,,,1
+noto-earthquake_00000039_pre.png,bright,noto-earthquake,intact,"the Noto Peninsula, Japan",January 2024,noto-earthquake_00000039,0.2212,,,,1
+noto-earthquake_00000037_pre.png,bright,noto-earthquake,intact,"the Noto Peninsula, Japan",January 2024,noto-earthquake_00000037,0.2134,,,,1
+noto-earthquake_00000066_pre.png,bright,noto-earthquake,intact,"the Noto Peninsula, Japan",January 2024,noto-earthquake_00000066,0.1871,,,,1
+noto-earthquake_00000067_pre.png,bright,noto-earthquake,intact,"the Noto Peninsula, Japan",January 2024,noto-earthquake_00000067,0.1811,,,,1
+noto-earthquake_00000027_pre.png,bright,noto-earthquake,intact,"the Noto Peninsula, Japan",January 2024,noto-earthquake_00000027,0.1648,,,,1
+noto-earthquake_00000017_pre.png,bright,noto-earthquake,intact,"the Noto Peninsula, Japan",January 2024,noto-earthquake_00000017,0.1631,,,,1
+noto-earthquake_00000047_pre.png,bright,noto-earthquake,intact,"the Noto Peninsula, Japan",January 2024,noto-earthquake_00000047,0.1573,,,,1
+noto-earthquake_00000073_pre.png,bright,noto-earthquake,intact,"the Noto Peninsula, Japan",January 2024,noto-earthquake_00000073,0.1433,,,,1
+noto-earthquake_00000028_pre.png,bright,noto-earthquake,intact,"the Noto Peninsula, Japan",January 2024,noto-earthquake_00000028,0.1346,,,,1
+palu-tsunami_00000118_post.png,xbd,palu-tsunami,damaged,"Palu, Sulawesi, Indonesia",September 2018,palu-tsunami_00000118,,1843.0,1549.0,0.0,1
+palu-tsunami_00000118_pre.png,xbd,palu-tsunami,intact,"Palu, Sulawesi, Indonesia",September 2018,palu-tsunami_00000118,,1843.0,1549.0,0.0,1
+palu-tsunami_00000182_post.png,xbd,palu-tsunami,damaged,"Palu, Sulawesi, Indonesia",September 2018,palu-tsunami_00000182,,614.0,535.0,0.0,1
+palu-tsunami_00000182_pre.png,xbd,palu-tsunami,intact,"Palu, Sulawesi, Indonesia",September 2018,palu-tsunami_00000182,,614.0,535.0,0.0,1
+palu-tsunami_00000181_test_post.png,xbd,palu-tsunami,damaged,"Palu, Sulawesi, Indonesia",September 2018,palu-tsunami_00000181,,607.0,392.0,0.0,1
+palu-tsunami_00000181_test_pre.png,xbd,palu-tsunami,intact,"Palu, Sulawesi, Indonesia",September 2018,palu-tsunami_00000181,,607.0,392.0,0.0,1
+palu-tsunami_00000125_post.png,xbd,palu-tsunami,damaged,"Palu, Sulawesi, Indonesia",September 2018,palu-tsunami_00000125,,966.0,250.0,0.0,1
+palu-tsunami_00000125_pre.png,xbd,palu-tsunami,intact,"Palu, Sulawesi, Indonesia",September 2018,palu-tsunami_00000125,,966.0,250.0,0.0,1
+palu-tsunami_00000178_post.png,xbd,palu-tsunami,damaged,"Palu, Sulawesi, Indonesia",September 2018,palu-tsunami_00000178,,624.0,226.0,0.0,1
+palu-tsunami_00000178_pre.png,xbd,palu-tsunami,intact,"Palu, Sulawesi, Indonesia",September 2018,palu-tsunami_00000178,,624.0,226.0,0.0,1
+palu-tsunami_00000069_post.png,xbd,palu-tsunami,damaged,"Palu, Sulawesi, Indonesia",September 2018,palu-tsunami_00000069,,479.0,215.0,0.0,1
+palu-tsunami_00000069_pre.png,xbd,palu-tsunami,intact,"Palu, Sulawesi, Indonesia",September 2018,palu-tsunami_00000069,,479.0,215.0,0.0,1
+palu-tsunami_00000163_test_post.png,xbd,palu-tsunami,damaged,"Palu, Sulawesi, Indonesia",September 2018,palu-tsunami_00000163,,312.0,195.0,0.0,1
+palu-tsunami_00000163_test_pre.png,xbd,palu-tsunami,intact,"Palu, Sulawesi, Indonesia",September 2018,palu-tsunami_00000163,,312.0,195.0,0.0,1
+palu-tsunami_00000168_post.png,xbd,palu-tsunami,damaged,"Palu, Sulawesi, Indonesia",September 2018,palu-tsunami_00000168,,189.0,175.0,0.0,1
+palu-tsunami_00000168_pre.png,xbd,palu-tsunami,intact,"Palu, Sulawesi, Indonesia",September 2018,palu-tsunami_00000168,,189.0,175.0,0.0,1
+palu-tsunami_00000167_post.png,xbd,palu-tsunami,damaged,"Palu, Sulawesi, Indonesia",September 2018,palu-tsunami_00000167,,527.0,145.0,0.0,1
+palu-tsunami_00000167_pre.png,xbd,palu-tsunami,intact,"Palu, Sulawesi, Indonesia",September 2018,palu-tsunami_00000167,,527.0,145.0,0.0,1
+palu-tsunami_00000047_post.png,xbd,palu-tsunami,damaged,"Palu, Sulawesi, Indonesia",September 2018,palu-tsunami_00000047,,237.0,140.0,0.0,1
+palu-tsunami_00000047_pre.png,xbd,palu-tsunami,intact,"Palu, Sulawesi, Indonesia",September 2018,palu-tsunami_00000047,,237.0,140.0,0.0,1
+palu-tsunami_00000143_test_post.png,xbd,palu-tsunami,damaged,"Palu, Sulawesi, Indonesia",September 2018,palu-tsunami_00000143,,378.0,137.0,0.0,1
+palu-tsunami_00000143_test_pre.png,xbd,palu-tsunami,intact,"Palu, Sulawesi, Indonesia",September 2018,palu-tsunami_00000143,,378.0,137.0,0.0,1
+palu-tsunami_00000165_test_post.png,xbd,palu-tsunami,damaged,"Palu, Sulawesi, Indonesia",September 2018,palu-tsunami_00000165,,300.0,134.0,0.0,1
+palu-tsunami_00000165_test_pre.png,xbd,palu-tsunami,intact,"Palu, Sulawesi, Indonesia",September 2018,palu-tsunami_00000165,,300.0,134.0,0.0,1
+santa-rosa-wildfire_00000063_post.png,xbd,santa-rosa-wildfire,damaged,"Santa Rosa, California, USA",October 2017,santa-rosa-wildfire_00000063,,236.0,207.0,0.0,1
+santa-rosa-wildfire_00000063_pre.png,xbd,santa-rosa-wildfire,intact,"Santa Rosa, California, USA",October 2017,santa-rosa-wildfire_00000063,,236.0,207.0,0.0,1
+santa-rosa-wildfire_00000084_post.png,xbd,santa-rosa-wildfire,damaged,"Santa Rosa, California, USA",October 2017,santa-rosa-wildfire_00000084,,218.0,207.0,0.0,1
+santa-rosa-wildfire_00000084_pre.png,xbd,santa-rosa-wildfire,intact,"Santa Rosa, California, USA",October 2017,santa-rosa-wildfire_00000084,,218.0,207.0,0.0,1
+santa-rosa-wildfire_00000155_post.png,xbd,santa-rosa-wildfire,damaged,"Santa Rosa, California, USA",October 2017,santa-rosa-wildfire_00000155,,288.0,203.0,1.0,1
+santa-rosa-wildfire_00000155_pre.png,xbd,santa-rosa-wildfire,intact,"Santa Rosa, California, USA",October 2017,santa-rosa-wildfire_00000155,,288.0,203.0,1.0,1
+santa-rosa-wildfire_00000089_test_post.png,xbd,santa-rosa-wildfire,damaged,"Santa Rosa, California, USA",October 2017,santa-rosa-wildfire_00000089,,195.0,171.0,0.0,1
+santa-rosa-wildfire_00000089_test_pre.png,xbd,santa-rosa-wildfire,intact,"Santa Rosa, California, USA",October 2017,santa-rosa-wildfire_00000089,,195.0,171.0,0.0,1
+santa-rosa-wildfire_00000161_post.png,xbd,santa-rosa-wildfire,damaged,"Santa Rosa, California, USA",October 2017,santa-rosa-wildfire_00000161,,244.0,169.0,1.0,1
+santa-rosa-wildfire_00000161_pre.png,xbd,santa-rosa-wildfire,intact,"Santa Rosa, California, USA",October 2017,santa-rosa-wildfire_00000161,,244.0,169.0,1.0,1
+santa-rosa-wildfire_00000012_test_post.png,xbd,santa-rosa-wildfire,damaged,"Santa Rosa, California, USA",October 2017,santa-rosa-wildfire_00000012,,172.0,158.0,1.0,1
+santa-rosa-wildfire_00000012_test_pre.png,xbd,santa-rosa-wildfire,intact,"Santa Rosa, California, USA",October 2017,santa-rosa-wildfire_00000012,,172.0,158.0,1.0,1
+santa-rosa-wildfire_00000079_post.png,xbd,santa-rosa-wildfire,damaged,"Santa Rosa, California, USA",October 2017,santa-rosa-wildfire_00000079,,182.0,117.0,2.0,1
+santa-rosa-wildfire_00000079_pre.png,xbd,santa-rosa-wildfire,intact,"Santa Rosa, California, USA",October 2017,santa-rosa-wildfire_00000079,,182.0,117.0,2.0,1
+santa-rosa-wildfire_00000036_post.png,xbd,santa-rosa-wildfire,damaged,"Santa Rosa, California, USA",October 2017,santa-rosa-wildfire_00000036,,116.0,110.0,0.0,1
+santa-rosa-wildfire_00000036_pre.png,xbd,santa-rosa-wildfire,intact,"Santa Rosa, California, USA",October 2017,santa-rosa-wildfire_00000036,,116.0,110.0,0.0,1
+santa-rosa-wildfire_00000038_test_post.png,xbd,santa-rosa-wildfire,damaged,"Santa Rosa, California, USA",October 2017,santa-rosa-wildfire_00000038,,104.0,102.0,0.0,1
+santa-rosa-wildfire_00000038_test_pre.png,xbd,santa-rosa-wildfire,intact,"Santa Rosa, California, USA",October 2017,santa-rosa-wildfire_00000038,,104.0,102.0,0.0,1
+santa-rosa-wildfire_00000129_post.png,xbd,santa-rosa-wildfire,damaged,"Santa Rosa, California, USA",October 2017,santa-rosa-wildfire_00000129,,111.0,101.0,1.0,1
+santa-rosa-wildfire_00000129_pre.png,xbd,santa-rosa-wildfire,intact,"Santa Rosa, California, USA",October 2017,santa-rosa-wildfire_00000129,,111.0,101.0,1.0,1
+santa-rosa-wildfire_00000124_post.png,xbd,santa-rosa-wildfire,damaged,"Santa Rosa, California, USA",October 2017,santa-rosa-wildfire_00000124,,94.0,92.0,0.0,1
+santa-rosa-wildfire_00000124_pre.png,xbd,santa-rosa-wildfire,intact,"Santa Rosa, California, USA",October 2017,santa-rosa-wildfire_00000124,,94.0,92.0,0.0,1
+santa-rosa-wildfire_00000044_post.png,xbd,santa-rosa-wildfire,damaged,"Santa Rosa, California, USA",October 2017,santa-rosa-wildfire_00000044,,81.0,77.0,0.0,1
+santa-rosa-wildfire_00000044_pre.png,xbd,santa-rosa-wildfire,intact,"Santa Rosa, California, USA",October 2017,santa-rosa-wildfire_00000044,,81.0,77.0,0.0,1
+guatemala-volcano_00000025_post.png,xbd,guatemala-volcano,damaged,"the Escuintla region, Guatemala",June 2018,guatemala-volcano_00000025,,201.0,27.0,0.0,1
+guatemala-volcano_00000025_pre.png,xbd,guatemala-volcano,intact,"the Escuintla region, Guatemala",June 2018,guatemala-volcano_00000025,,201.0,27.0,0.0,1
+guatemala-volcano_00000019_post.png,xbd,guatemala-volcano,damaged,"the Escuintla region, Guatemala",June 2018,guatemala-volcano_00000019,,22.0,4.0,1.0,1
+guatemala-volcano_00000019_pre.png,xbd,guatemala-volcano,intact,"the Escuintla region, Guatemala",June 2018,guatemala-volcano_00000019,,22.0,4.0,1.0,1
+hurricane-michael_00000247_post.png,xbd,hurricane-michael,damaged,"the Florida Panhandle, USA",October 2018,hurricane-michael_00000247,,178.0,65.0,60.0,1
+hurricane-michael_00000247_pre.png,xbd,hurricane-michael,intact,"the Florida Panhandle, USA",October 2018,hurricane-michael_00000247,,178.0,65.0,60.0,1
+hurricane-michael_00000078_post.png,xbd,hurricane-michael,damaged,"the Florida Panhandle, USA",October 2018,hurricane-michael_00000078,,92.0,49.0,23.0,1
+hurricane-michael_00000078_pre.png,xbd,hurricane-michael,intact,"the Florida Panhandle, USA",October 2018,hurricane-michael_00000078,,92.0,49.0,23.0,1
+hurricane-michael_00000303_post.png,xbd,hurricane-michael,damaged,"the Florida Panhandle, USA",October 2018,hurricane-michael_00000303,,127.0,44.0,25.0,1
+hurricane-michael_00000303_pre.png,xbd,hurricane-michael,intact,"the Florida Panhandle, USA",October 2018,hurricane-michael_00000303,,127.0,44.0,25.0,1
+hurricane-michael_00000299_post.png,xbd,hurricane-michael,damaged,"the Florida Panhandle, USA",October 2018,hurricane-michael_00000299,,202.0,43.0,54.0,1
+hurricane-michael_00000299_pre.png,xbd,hurricane-michael,intact,"the Florida Panhandle, USA",October 2018,hurricane-michael_00000299,,202.0,43.0,54.0,1
+hurricane-michael_00000252_post.png,xbd,hurricane-michael,damaged,"the Florida Panhandle, USA",October 2018,hurricane-michael_00000252,,156.0,42.0,34.0,1
+hurricane-michael_00000252_pre.png,xbd,hurricane-michael,intact,"the Florida Panhandle, USA",October 2018,hurricane-michael_00000252,,156.0,42.0,34.0,1
+hurricane-michael_00000440_post.png,xbd,hurricane-michael,damaged,"the Florida Panhandle, USA",October 2018,hurricane-michael_00000440,,168.0,42.0,48.0,1
+hurricane-michael_00000440_pre.png,xbd,hurricane-michael,intact,"the Florida Panhandle, USA",October 2018,hurricane-michael_00000440,,168.0,42.0,48.0,1
+hurricane-michael_00000309_post.png,xbd,hurricane-michael,damaged,"the Florida Panhandle, USA",October 2018,hurricane-michael_00000309,,140.0,41.0,33.0,1
+hurricane-michael_00000309_pre.png,xbd,hurricane-michael,intact,"the Florida Panhandle, USA",October 2018,hurricane-michael_00000309,,140.0,41.0,33.0,1
+hurricane-michael_00000283_post.png,xbd,hurricane-michael,damaged,"the Florida Panhandle, USA",October 2018,hurricane-michael_00000283,,133.0,39.0,32.0,1
+hurricane-michael_00000283_pre.png,xbd,hurricane-michael,intact,"the Florida Panhandle, USA",October 2018,hurricane-michael_00000283,,133.0,39.0,32.0,1
+hurricane-michael_00000239_post.png,xbd,hurricane-michael,damaged,"the Florida Panhandle, USA",October 2018,hurricane-michael_00000239,,146.0,38.0,28.0,1
+hurricane-michael_00000239_pre.png,xbd,hurricane-michael,intact,"the Florida Panhandle, USA",October 2018,hurricane-michael_00000239,,146.0,38.0,28.0,1
+hurricane-michael_00000313_post.png,xbd,hurricane-michael,damaged,"the Florida Panhandle, USA",October 2018,hurricane-michael_00000313,,132.0,38.0,47.0,1
+hurricane-michael_00000313_pre.png,xbd,hurricane-michael,intact,"the Florida Panhandle, USA",October 2018,hurricane-michael_00000313,,132.0,38.0,47.0,1
+hurricane-michael_00000307_post.png,xbd,hurricane-michael,damaged,"the Florida Panhandle, USA",October 2018,hurricane-michael_00000307,,114.0,37.0,40.0,1
+hurricane-michael_00000307_pre.png,xbd,hurricane-michael,intact,"the Florida Panhandle, USA",October 2018,hurricane-michael_00000307,,114.0,37.0,40.0,1
+hurricane-michael_00000099_post.png,xbd,hurricane-michael,damaged,"the Florida Panhandle, USA",October 2018,hurricane-michael_00000099,,121.0,36.0,24.0,1
+hurricane-michael_00000099_pre.png,xbd,hurricane-michael,intact,"the Florida Panhandle, USA",October 2018,hurricane-michael_00000099,,121.0,36.0,24.0,1
+hurricane-harvey_00000476_test_post.png,xbd,hurricane-harvey,damaged,"the Texas Gulf coast, USA",August 2017,hurricane-harvey_00000476,,254.0,251.0,3.0,1
+hurricane-harvey_00000476_test_pre.png,xbd,hurricane-harvey,intact,"the Texas Gulf coast, USA",August 2017,hurricane-harvey_00000476,,254.0,251.0,3.0,1
+hurricane-harvey_00000137_post.png,xbd,hurricane-harvey,damaged,"the Texas Gulf coast, USA",August 2017,hurricane-harvey_00000137,,252.0,233.0,19.0,1
+hurricane-harvey_00000137_pre.png,xbd,hurricane-harvey,intact,"the Texas Gulf coast, USA",August 2017,hurricane-harvey_00000137,,252.0,233.0,19.0,1
+hurricane-harvey_00000132_post.png,xbd,hurricane-harvey,damaged,"the Texas Gulf coast, USA",August 2017,hurricane-harvey_00000132,,263.0,230.0,33.0,1
+hurricane-harvey_00000132_pre.png,xbd,hurricane-harvey,intact,"the Texas Gulf coast, USA",August 2017,hurricane-harvey_00000132,,263.0,230.0,33.0,1
+hurricane-harvey_00000419_post.png,xbd,hurricane-harvey,damaged,"the Texas Gulf coast, USA",August 2017,hurricane-harvey_00000419,,235.0,228.0,6.0,1
+hurricane-harvey_00000419_pre.png,xbd,hurricane-harvey,intact,"the Texas Gulf coast, USA",August 2017,hurricane-harvey_00000419,,235.0,228.0,6.0,1
+hurricane-harvey_00000104_post.png,xbd,hurricane-harvey,damaged,"the Texas Gulf coast, USA",August 2017,hurricane-harvey_00000104,,302.0,226.0,76.0,1
+hurricane-harvey_00000104_pre.png,xbd,hurricane-harvey,intact,"the Texas Gulf coast, USA",August 2017,hurricane-harvey_00000104,,302.0,226.0,76.0,1
+hurricane-harvey_00000142_post.png,xbd,hurricane-harvey,damaged,"the Texas Gulf coast, USA",August 2017,hurricane-harvey_00000142,,244.0,226.0,18.0,1
+hurricane-harvey_00000142_pre.png,xbd,hurricane-harvey,intact,"the Texas Gulf coast, USA",August 2017,hurricane-harvey_00000142,,244.0,226.0,18.0,1
+hurricane-harvey_00000146_post.png,xbd,hurricane-harvey,damaged,"the Texas Gulf coast, USA",August 2017,hurricane-harvey_00000146,,218.0,218.0,0.0,1
+hurricane-harvey_00000146_pre.png,xbd,hurricane-harvey,intact,"the Texas Gulf coast, USA",August 2017,hurricane-harvey_00000146,,218.0,218.0,0.0,1
+hurricane-harvey_00000437_post.png,xbd,hurricane-harvey,damaged,"the Texas Gulf coast, USA",August 2017,hurricane-harvey_00000437,,212.0,212.0,0.0,1
+hurricane-harvey_00000437_pre.png,xbd,hurricane-harvey,intact,"the Texas Gulf coast, USA",August 2017,hurricane-harvey_00000437,,212.0,212.0,0.0,1
+hurricane-harvey_00000502_post.png,xbd,hurricane-harvey,damaged,"the Texas Gulf coast, USA",August 2017,hurricane-harvey_00000502,,210.0,210.0,0.0,1
+hurricane-harvey_00000502_pre.png,xbd,hurricane-harvey,intact,"the Texas Gulf coast, USA",August 2017,hurricane-harvey_00000502,,210.0,210.0,0.0,1
+hurricane-harvey_00000099_post.png,xbd,hurricane-harvey,damaged,"the Texas Gulf coast, USA",August 2017,hurricane-harvey_00000099,,202.0,202.0,0.0,1
+hurricane-harvey_00000099_pre.png,xbd,hurricane-harvey,intact,"the Texas Gulf coast, USA",August 2017,hurricane-harvey_00000099,,202.0,202.0,0.0,1
+hurricane-harvey_00000096_test_post.png,xbd,hurricane-harvey,damaged,"the Texas Gulf coast, USA",August 2017,hurricane-harvey_00000096,,198.0,198.0,0.0,1
+hurricane-harvey_00000096_test_pre.png,xbd,hurricane-harvey,intact,"the Texas Gulf coast, USA",August 2017,hurricane-harvey_00000096,,198.0,198.0,0.0,1
+hurricane-harvey_00000434_post.png,xbd,hurricane-harvey,damaged,"the Texas Gulf coast, USA",August 2017,hurricane-harvey_00000434,,195.0,193.0,0.0,1
+hurricane-harvey_00000434_pre.png,xbd,hurricane-harvey,intact,"the Texas Gulf coast, USA",August 2017,hurricane-harvey_00000434,,195.0,193.0,0.0,1
+hurricane-florence_00000485_post.png,xbd,hurricane-florence,damaged,"the Carolinas, USA",September 2018,hurricane-florence_00000485,,66.0,66.0,0.0,1
+hurricane-florence_00000485_pre.png,xbd,hurricane-florence,intact,"the Carolinas, USA",September 2018,hurricane-florence_00000485,,66.0,66.0,0.0,1
+hurricane-florence_00000433_post.png,xbd,hurricane-florence,damaged,"the Carolinas, USA",September 2018,hurricane-florence_00000433,,61.0,61.0,0.0,1
+hurricane-florence_00000433_pre.png,xbd,hurricane-florence,intact,"the Carolinas, USA",September 2018,hurricane-florence_00000433,,61.0,61.0,0.0,1
+hurricane-florence_00000442_post.png,xbd,hurricane-florence,damaged,"the Carolinas, USA",September 2018,hurricane-florence_00000442,,63.0,61.0,2.0,1
+hurricane-florence_00000442_pre.png,xbd,hurricane-florence,intact,"the Carolinas, USA",September 2018,hurricane-florence_00000442,,63.0,61.0,2.0,1
+hurricane-florence_00000459_post.png,xbd,hurricane-florence,damaged,"the Carolinas, USA",September 2018,hurricane-florence_00000459,,56.0,52.0,3.0,1
+hurricane-florence_00000459_pre.png,xbd,hurricane-florence,intact,"the Carolinas, USA",September 2018,hurricane-florence_00000459,,56.0,52.0,3.0,1
+hurricane-florence_00000018_post.png,xbd,hurricane-florence,damaged,"the Carolinas, USA",September 2018,hurricane-florence_00000018,,47.0,47.0,0.0,1
+hurricane-florence_00000018_pre.png,xbd,hurricane-florence,intact,"the Carolinas, USA",September 2018,hurricane-florence_00000018,,47.0,47.0,0.0,1
+hurricane-florence_00000428_post.png,xbd,hurricane-florence,damaged,"the Carolinas, USA",September 2018,hurricane-florence_00000428,,42.0,42.0,0.0,1
+hurricane-florence_00000428_pre.png,xbd,hurricane-florence,intact,"the Carolinas, USA",September 2018,hurricane-florence_00000428,,42.0,42.0,0.0,1
+hurricane-florence_00000384_test_post.png,xbd,hurricane-florence,damaged,"the Carolinas, USA",September 2018,hurricane-florence_00000384,,42.0,42.0,0.0,1
+hurricane-florence_00000384_test_pre.png,xbd,hurricane-florence,intact,"the Carolinas, USA",September 2018,hurricane-florence_00000384,,42.0,42.0,0.0,1
+hurricane-florence_00000211_test_post.png,xbd,hurricane-florence,damaged,"the Carolinas, USA",September 2018,hurricane-florence_00000211,,36.0,36.0,0.0,1
+hurricane-florence_00000211_test_pre.png,xbd,hurricane-florence,intact,"the Carolinas, USA",September 2018,hurricane-florence_00000211,,36.0,36.0,0.0,1
+hurricane-florence_00000179_test_post.png,xbd,hurricane-florence,damaged,"the Carolinas, USA",September 2018,hurricane-florence_00000179,,30.0,30.0,0.0,1
+hurricane-florence_00000179_test_pre.png,xbd,hurricane-florence,intact,"the Carolinas, USA",September 2018,hurricane-florence_00000179,,30.0,30.0,0.0,1
+hurricane-florence_00000488_test_post.png,xbd,hurricane-florence,damaged,"the Carolinas, USA",September 2018,hurricane-florence_00000488,,30.0,30.0,0.0,1
+hurricane-florence_00000488_test_pre.png,xbd,hurricane-florence,intact,"the Carolinas, USA",September 2018,hurricane-florence_00000488,,30.0,30.0,0.0,1
+hurricane-florence_00000475_post.png,xbd,hurricane-florence,damaged,"the Carolinas, USA",September 2018,hurricane-florence_00000475,,35.0,28.0,0.0,1
+hurricane-florence_00000475_pre.png,xbd,hurricane-florence,intact,"the Carolinas, USA",September 2018,hurricane-florence_00000475,,35.0,28.0,0.0,1
+hurricane-florence_00000389_post.png,xbd,hurricane-florence,damaged,"the Carolinas, USA",September 2018,hurricane-florence_00000389,,44.0,27.0,0.0,1
+hurricane-florence_00000389_pre.png,xbd,hurricane-florence,intact,"the Carolinas, USA",September 2018,hurricane-florence_00000389,,44.0,27.0,0.0,1
+hurricane-matthew_00000158_post.png,xbd,hurricane-matthew,damaged,southwestern Haiti,October 2016,hurricane-matthew_00000158,,535.0,441.0,94.0,1
+hurricane-matthew_00000158_pre.png,xbd,hurricane-matthew,intact,southwestern Haiti,October 2016,hurricane-matthew_00000158,,535.0,441.0,94.0,1
+hurricane-matthew_00000156_post.png,xbd,hurricane-matthew,damaged,southwestern Haiti,October 2016,hurricane-matthew_00000156,,641.0,433.0,188.0,1
+hurricane-matthew_00000156_pre.png,xbd,hurricane-matthew,intact,southwestern Haiti,October 2016,hurricane-matthew_00000156,,641.0,433.0,188.0,1
+hurricane-matthew_00000126_post.png,xbd,hurricane-matthew,damaged,southwestern Haiti,October 2016,hurricane-matthew_00000126,,288.0,173.0,99.0,1
+hurricane-matthew_00000126_pre.png,xbd,hurricane-matthew,intact,southwestern Haiti,October 2016,hurricane-matthew_00000126,,288.0,173.0,99.0,1
+hurricane-matthew_00000385_post.png,xbd,hurricane-matthew,damaged,southwestern Haiti,October 2016,hurricane-matthew_00000385,,124.0,122.0,2.0,1
+hurricane-matthew_00000385_pre.png,xbd,hurricane-matthew,intact,southwestern Haiti,October 2016,hurricane-matthew_00000385,,124.0,122.0,2.0,1
+hurricane-matthew_00000395_test_post.png,xbd,hurricane-matthew,damaged,southwestern Haiti,October 2016,hurricane-matthew_00000395,,115.0,110.0,5.0,1
+hurricane-matthew_00000395_test_pre.png,xbd,hurricane-matthew,intact,southwestern Haiti,October 2016,hurricane-matthew_00000395,,115.0,110.0,5.0,1
+hurricane-matthew_00000401_post.png,xbd,hurricane-matthew,damaged,southwestern Haiti,October 2016,hurricane-matthew_00000401,,84.0,84.0,0.0,1
+hurricane-matthew_00000401_pre.png,xbd,hurricane-matthew,intact,southwestern Haiti,October 2016,hurricane-matthew_00000401,,84.0,84.0,0.0,1
+hurricane-matthew_00000396_test_post.png,xbd,hurricane-matthew,damaged,southwestern Haiti,October 2016,hurricane-matthew_00000396,,76.0,75.0,1.0,1
+hurricane-matthew_00000396_test_pre.png,xbd,hurricane-matthew,intact,southwestern Haiti,October 2016,hurricane-matthew_00000396,,76.0,75.0,1.0,1
+hurricane-matthew_00000400_post.png,xbd,hurricane-matthew,damaged,southwestern Haiti,October 2016,hurricane-matthew_00000400,,70.0,69.0,0.0,1
+hurricane-matthew_00000400_pre.png,xbd,hurricane-matthew,intact,southwestern Haiti,October 2016,hurricane-matthew_00000400,,70.0,69.0,0.0,1
+hurricane-matthew_00000368_post.png,xbd,hurricane-matthew,damaged,southwestern Haiti,October 2016,hurricane-matthew_00000368,,379.0,68.0,299.0,1
+hurricane-matthew_00000368_pre.png,xbd,hurricane-matthew,intact,southwestern Haiti,October 2016,hurricane-matthew_00000368,,379.0,68.0,299.0,1
+hurricane-matthew_00000399_post.png,xbd,hurricane-matthew,damaged,southwestern Haiti,October 2016,hurricane-matthew_00000399,,73.0,67.0,2.0,1
+hurricane-matthew_00000399_pre.png,xbd,hurricane-matthew,intact,southwestern Haiti,October 2016,hurricane-matthew_00000399,,73.0,67.0,2.0,1
+hurricane-matthew_00000355_post.png,xbd,hurricane-matthew,damaged,southwestern Haiti,October 2016,hurricane-matthew_00000355,,136.0,66.0,64.0,1
+hurricane-matthew_00000355_pre.png,xbd,hurricane-matthew,intact,southwestern Haiti,October 2016,hurricane-matthew_00000355,,136.0,66.0,64.0,1
+hurricane-matthew_00000380_post.png,xbd,hurricane-matthew,damaged,southwestern Haiti,October 2016,hurricane-matthew_00000380,,64.0,64.0,0.0,1
+hurricane-matthew_00000380_pre.png,xbd,hurricane-matthew,intact,southwestern Haiti,October 2016,hurricane-matthew_00000380,,64.0,64.0,0.0,1
+midwest-flooding_00000340_post.png,xbd,midwest-flooding,damaged,"the Keystone Lake area, Oklahoma, USA",May 2019,midwest-flooding_00000340,,24.0,19.0,5.0,1
+midwest-flooding_00000340_pre.png,xbd,midwest-flooding,intact,"the Keystone Lake area, Oklahoma, USA",May 2019,midwest-flooding_00000340,,24.0,19.0,5.0,1
+midwest-flooding_00000286_test_post.png,xbd,midwest-flooding,damaged,"the Keystone Lake area, Oklahoma, USA",May 2019,midwest-flooding_00000286,,17.0,13.0,0.0,1
+midwest-flooding_00000286_test_pre.png,xbd,midwest-flooding,intact,"the Keystone Lake area, Oklahoma, USA",May 2019,midwest-flooding_00000286,,17.0,13.0,0.0,1
+midwest-flooding_00000181_post.png,xbd,midwest-flooding,damaged,"the Keystone Lake area, Oklahoma, USA",May 2019,midwest-flooding_00000181,,32.0,12.0,1.0,1
+midwest-flooding_00000181_pre.png,xbd,midwest-flooding,intact,"the Keystone Lake area, Oklahoma, USA",May 2019,midwest-flooding_00000181,,32.0,12.0,1.0,1
+midwest-flooding_00000008_test_post.png,xbd,midwest-flooding,damaged,"the Keystone Lake area, Oklahoma, USA",May 2019,midwest-flooding_00000008,,12.0,10.0,0.0,1
+midwest-flooding_00000008_test_pre.png,xbd,midwest-flooding,intact,"the Keystone Lake area, Oklahoma, USA",May 2019,midwest-flooding_00000008,,12.0,10.0,0.0,1
+midwest-flooding_00000230_post.png,xbd,midwest-flooding,damaged,"the Keystone Lake area, Oklahoma, USA",May 2019,midwest-flooding_00000230,,39.0,9.0,0.0,1
+midwest-flooding_00000230_pre.png,xbd,midwest-flooding,intact,"the Keystone Lake area, Oklahoma, USA",May 2019,midwest-flooding_00000230,,39.0,9.0,0.0,1
+midwest-flooding_00000143_post.png,xbd,midwest-flooding,damaged,"the Keystone Lake area, Oklahoma, USA",May 2019,midwest-flooding_00000143,,23.0,7.0,3.0,1
+midwest-flooding_00000143_pre.png,xbd,midwest-flooding,intact,"the Keystone Lake area, Oklahoma, USA",May 2019,midwest-flooding_00000143,,23.0,7.0,3.0,1
+midwest-flooding_00000172_post.png,xbd,midwest-flooding,damaged,"the Keystone Lake area, Oklahoma, USA",May 2019,midwest-flooding_00000172,,48.0,7.0,10.0,1
+midwest-flooding_00000172_pre.png,xbd,midwest-flooding,intact,"the Keystone Lake area, Oklahoma, USA",May 2019,midwest-flooding_00000172,,48.0,7.0,10.0,1
+midwest-flooding_00000435_post.png,xbd,midwest-flooding,damaged,"the Keystone Lake area, Oklahoma, USA",May 2019,midwest-flooding_00000435,,68.0,7.0,0.0,1
+midwest-flooding_00000435_pre.png,xbd,midwest-flooding,intact,"the Keystone Lake area, Oklahoma, USA",May 2019,midwest-flooding_00000435,,68.0,7.0,0.0,1
+midwest-flooding_00000238_post.png,xbd,midwest-flooding,damaged,"the Keystone Lake area, Oklahoma, USA",May 2019,midwest-flooding_00000238,,18.0,6.0,1.0,1
+midwest-flooding_00000238_pre.png,xbd,midwest-flooding,intact,"the Keystone Lake area, Oklahoma, USA",May 2019,midwest-flooding_00000238,,18.0,6.0,1.0,1
+midwest-flooding_00000002_post.png,xbd,midwest-flooding,damaged,"the Keystone Lake area, Oklahoma, USA",May 2019,midwest-flooding_00000002,,11.0,5.0,0.0,1
+midwest-flooding_00000002_pre.png,xbd,midwest-flooding,intact,"the Keystone Lake area, Oklahoma, USA",May 2019,midwest-flooding_00000002,,11.0,5.0,0.0,1
+midwest-flooding_00000235_post.png,xbd,midwest-flooding,damaged,"the Keystone Lake area, Oklahoma, USA",May 2019,midwest-flooding_00000235,,12.0,5.0,0.0,1
+midwest-flooding_00000235_pre.png,xbd,midwest-flooding,intact,"the Keystone Lake area, Oklahoma, USA",May 2019,midwest-flooding_00000235,,12.0,5.0,0.0,1
+midwest-flooding_00000249_post.png,xbd,midwest-flooding,damaged,"the Keystone Lake area, Oklahoma, USA",May 2019,midwest-flooding_00000249,,24.0,5.0,0.0,1
+midwest-flooding_00000249_pre.png,xbd,midwest-flooding,intact,"the Keystone Lake area, Oklahoma, USA",May 2019,midwest-flooding_00000249,,24.0,5.0,0.0,1
+mexico-earthquake_00000069_test_post.png,xbd,mexico-earthquake,damaged,"Mexico City, Mexico",September 2017,mexico-earthquake_00000069,,333.0,16.0,12.0,1
+mexico-earthquake_00000069_test_pre.png,xbd,mexico-earthquake,intact,"Mexico City, Mexico",September 2017,mexico-earthquake_00000069,,333.0,16.0,12.0,1
+mexico-earthquake_00000124_test_post.png,xbd,mexico-earthquake,damaged,"Mexico City, Mexico",September 2017,mexico-earthquake_00000124,,339.0,6.0,3.0,1
+mexico-earthquake_00000124_test_pre.png,xbd,mexico-earthquake,intact,"Mexico City, Mexico",September 2017,mexico-earthquake_00000124,,339.0,6.0,3.0,1
+mexico-earthquake_00000052_post.png,xbd,mexico-earthquake,damaged,"Mexico City, Mexico",September 2017,mexico-earthquake_00000052,,854.0,5.0,12.0,1
+mexico-earthquake_00000052_pre.png,xbd,mexico-earthquake,intact,"Mexico City, Mexico",September 2017,mexico-earthquake_00000052,,854.0,5.0,12.0,1
+mexico-earthquake_00000076_test_post.png,xbd,mexico-earthquake,damaged,"Mexico City, Mexico",September 2017,mexico-earthquake_00000076,,295.0,5.0,7.0,1
+mexico-earthquake_00000076_test_pre.png,xbd,mexico-earthquake,intact,"Mexico City, Mexico",September 2017,mexico-earthquake_00000076,,295.0,5.0,7.0,1
+mexico-earthquake_00000049_post.png,xbd,mexico-earthquake,damaged,"Mexico City, Mexico",September 2017,mexico-earthquake_00000049,,517.0,3.0,1.0,1
+mexico-earthquake_00000049_pre.png,xbd,mexico-earthquake,intact,"Mexico City, Mexico",September 2017,mexico-earthquake_00000049,,517.0,3.0,1.0,1
+mexico-earthquake_00000059_post.png,xbd,mexico-earthquake,damaged,"Mexico City, Mexico",September 2017,mexico-earthquake_00000059,,353.0,3.0,0.0,1
+mexico-earthquake_00000059_pre.png,xbd,mexico-earthquake,intact,"Mexico City, Mexico",September 2017,mexico-earthquake_00000059,,353.0,3.0,0.0,1
+mexico-earthquake_00000085_post.png,xbd,mexico-earthquake,damaged,"Mexico City, Mexico",September 2017,mexico-earthquake_00000085,,305.0,3.0,1.0,1
+mexico-earthquake_00000085_pre.png,xbd,mexico-earthquake,intact,"Mexico City, Mexico",September 2017,mexico-earthquake_00000085,,305.0,3.0,1.0,1
+socal-fire_00001075_post.png,xbd,socal-fire,damaged,"southern California, USA",November 2018,socal-fire_00001075,,64.0,53.0,3.0,1
+socal-fire_00001075_pre.png,xbd,socal-fire,intact,"southern California, USA",November 2018,socal-fire_00001075,,64.0,53.0,3.0,1
+socal-fire_00000114_post.png,xbd,socal-fire,damaged,"southern California, USA",November 2018,socal-fire_00000114,,47.0,41.0,2.0,1
+socal-fire_00000114_pre.png,xbd,socal-fire,intact,"southern California, USA",November 2018,socal-fire_00000114,,47.0,41.0,2.0,1
+socal-fire_00000937_test_post.png,xbd,socal-fire,damaged,"southern California, USA",November 2018,socal-fire_00000937,,69.0,35.0,8.0,1
+socal-fire_00000937_test_pre.png,xbd,socal-fire,intact,"southern California, USA",November 2018,socal-fire_00000937,,69.0,35.0,8.0,1
+socal-fire_00001001_post.png,xbd,socal-fire,damaged,"southern California, USA",November 2018,socal-fire_00001001,,44.0,33.0,7.0,1
+socal-fire_00001001_pre.png,xbd,socal-fire,intact,"southern California, USA",November 2018,socal-fire_00001001,,44.0,33.0,7.0,1
+socal-fire_00000663_post.png,xbd,socal-fire,damaged,"southern California, USA",November 2018,socal-fire_00000663,,48.0,32.0,0.0,1
+socal-fire_00000663_pre.png,xbd,socal-fire,intact,"southern California, USA",November 2018,socal-fire_00000663,,48.0,32.0,0.0,1
+socal-fire_00000817_post.png,xbd,socal-fire,damaged,"southern California, USA",November 2018,socal-fire_00000817,,96.0,31.0,0.0,1
+socal-fire_00000817_pre.png,xbd,socal-fire,intact,"southern California, USA",November 2018,socal-fire_00000817,,96.0,31.0,0.0,1
+socal-fire_00000414_test_post.png,xbd,socal-fire,damaged,"southern California, USA",November 2018,socal-fire_00000414,,35.0,30.0,0.0,1
+socal-fire_00000414_test_pre.png,xbd,socal-fire,intact,"southern California, USA",November 2018,socal-fire_00000414,,35.0,30.0,0.0,1
+socal-fire_00000360_post.png,xbd,socal-fire,damaged,"southern California, USA",November 2018,socal-fire_00000360,,56.0,29.0,0.0,1
+socal-fire_00000360_pre.png,xbd,socal-fire,intact,"southern California, USA",November 2018,socal-fire_00000360,,56.0,29.0,0.0,1
+socal-fire_00001236_test_post.png,xbd,socal-fire,damaged,"southern California, USA",November 2018,socal-fire_00001236,,84.0,26.0,0.0,1
+socal-fire_00001236_test_pre.png,xbd,socal-fire,intact,"southern California, USA",November 2018,socal-fire_00001236,,84.0,26.0,0.0,1
+socal-fire_00000662_post.png,xbd,socal-fire,damaged,"southern California, USA",November 2018,socal-fire_00000662,,29.0,25.0,1.0,1
+socal-fire_00000662_pre.png,xbd,socal-fire,intact,"southern California, USA",November 2018,socal-fire_00000662,,29.0,25.0,1.0,1
+socal-fire_00000913_post.png,xbd,socal-fire,damaged,"southern California, USA",November 2018,socal-fire_00000913,,25.0,25.0,0.0,1
+socal-fire_00000913_pre.png,xbd,socal-fire,intact,"southern California, USA",November 2018,socal-fire_00000913,,25.0,25.0,0.0,1
+socal-fire_00000253_post.png,xbd,socal-fire,damaged,"southern California, USA",November 2018,socal-fire_00000253,,33.0,23.0,0.0,1
+socal-fire_00000253_pre.png,xbd,socal-fire,intact,"southern California, USA",November 2018,socal-fire_00000253,,33.0,23.0,0.0,1
