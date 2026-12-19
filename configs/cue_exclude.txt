@@ -1,2 +1,6 @@
 # Side experiment tiles left out after looking at data/cue/contact_sheet.html:
 # image file name, then the reason after a #.
+bata-explosion_00000061_pre.png       # clouds cover about half of the tile and its buildings
+marshall-wildfire_00000068_pre.png    # most of the tile has no image data (black)
+turkey-earthquake_00000180_pre.png    # most of the tile has no image data (black)
+turkey-earthquake_00000179_pre.png    # most of the tile has no image data (black)

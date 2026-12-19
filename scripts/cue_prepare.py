@@ -3,8 +3,9 @@
 Reads only the needed files from the BRIGHT and xBD mirrors on Hugging Face (no GPU).
 
 Writes data/cue/manifest.csv and data/cue/contact_sheet.html. Look at the sheet: a tile
-where clouds hide the buildings, or a 'damaged' tile with no visible damage, gets keep = 0
-in the manifest before running scripts/cue_run.py."""
+where clouds hide the buildings, where most of the tile has no image data, or a 'damaged'
+tile with no visible damage, gets keep = 0 in the manifest or a line in
+configs/cue_exclude.txt before running scripts/cue_run.py."""
 import base64
 import io
 
