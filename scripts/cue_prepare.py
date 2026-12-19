@@ -27,11 +27,20 @@ def extra(ap):
     ap.add_argument("--min-buildings", type=int, default=10)
     ap.add_argument("--min-damaged", type=int, default=3)
     ap.add_argument("--bright-events", nargs="*", default=None)
+    ap.add_argument("--from-manifest", default=None,
+                    help="fetch only the tiles of this manifest (e.g. results/cue/manifest.csv), no label scan")
 
 
 def main():
     args, cfg, paths = parse(__doc__, extra)
     out = paths.data / "cue"
+    if args.from_manifest:
+        df = pd.read_csv(args.from_manifest)
+        cuebias.download_from_manifest(df, out / "images")
+        out.mkdir(parents=True, exist_ok=True)
+        df.to_csv(out / "manifest.csv", index=False)
+        print(f"{len(df)} tiles from {args.from_manifest} -> {out / 'images'}")
+        return
     rows = cuebias.prepare_bright(out / "images", args.per_event, args.bright_events)
     rows += cuebias.prepare_xbd(out / "images", args.xbd_per_event, args.xbd_events or list(cuebias.XBD_EVENTS),
                                 args.xbd_splits, args.min_buildings, args.min_damaged)

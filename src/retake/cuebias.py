@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import io
 import math
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -290,6 +291,41 @@ def prepare_xbd(out_dir: Path, per_event: int = 6, events=None, splits=("train",
                              "date": date, "tile": tile, "n_buildings": nb, "n_damaged": nd, "n_minor": nm})
         print(f"xBD {ev}: {len(ok)} pairs", flush=True)
     return rows
+
+
+def download_from_manifest(man: pd.DataFrame, out_dir: Path, threads: int = 8) -> None:
+    """Fetch the tiles of an existing manifest (results/cue/manifest.csv) without scanning the labels
+    again: BRIGHT pre-event tiles from pre-event.zip, xBD tiles by file name."""
+    import tifffile
+    from remotezip import RemoteZip
+
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    todo = man[[not (out_dir / f).exists() for f in man["image"]]]
+    br = todo[todo["source"] == "bright"]
+    if len(br):
+        with RemoteZip(f"{BRIGHT_URL}/pre-event.zip") as pz:
+            pnames = {Path(n).name.replace("_pre_disaster.tif", ""): n for n in pz.namelist() if n.endswith(".tif")}
+            for _, r in br.iterrows():
+                with tifffile.TiffFile(io.BytesIO(pz.read(pnames[r["tile"]]))) as t:
+                    arr = t.pages[0].asarray()[..., :3]
+                Image.fromarray(arr.astype(np.uint8)).save(out_dir / r["image"])
+    base = f"https://huggingface.co/datasets/{XBD_REPO}/resolve/main"
+
+    def fetch(r):
+        split = "test" if "_test_" in r["image"] else "train"
+        suffix = "post" if r["image"].endswith("_post.png") else "pre"
+        src = f"{base}/{split}/images/{r['tile']}_{suffix}_disaster.png"
+        for attempt in range(5):
+            resp = requests.get(src, timeout=120)
+            if resp.status_code == 200:
+                Image.open(io.BytesIO(resp.content)).convert("RGB").save(out_dir / r["image"])
+                return
+            time.sleep(5 * (attempt + 1))
+        raise RuntimeError(f"{src}: HTTP {resp.status_code}")
+
+    with ThreadPoolExecutor(threads) as ex:
+        list(ex.map(fetch, [r for _, r in todo[todo["source"] == "xbd"].iterrows()]))
 
 
 # ----------------------------------------------------------------------------- prompts
