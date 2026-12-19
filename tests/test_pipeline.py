@@ -178,12 +178,17 @@ def test_cue_scoring(tiny_lm, cfg, tmp_path):
                      "place": "Palu, Sulawesi, Indonesia" if i < 2 else "Antakya, Hatay, Turkey",
                      "date": "September 2018" if i < 2 else "February 2023"})
     man = pd.DataFrame(rows)
-    rec = cuebias.run(tiny_lm, man, d, tmp_path / "rec.csv", cfg, batch_size=4)
+    rec = cuebias.run(tiny_lm, man, d, tmp_path / "rec.csv", cfg, batch_size=4, corruptions=("haze",))
     n_cond = len(cuebias.conditions(rows[0]))
-    assert len(rec) == 3 * n_cond * 2
+    assert (rec["corruption"] == "clean").sum() == 3 * n_cond * 2
+    assert (rec["corruption"] == "haze").sum() == 3 * len(cuebias.CORRUPTION_CONDS)
+    # exact VCD margins for the alpha ablation are stored with every record
+    assert all(f"m_vcd_grey_a{a:g}" in rec for a in cuebias.VCD_ALPHAS)
+    rec, params = cuebias.learned_calibration(rec)
+    assert set(params["held_out"]) == set(rec["event"]) and rec["m_cal_learned"].notna().any()
     per_ev = cuebias.rates(rec)
     eff = cuebias.cue_effects(per_ev, n_boot=50)
-    assert set(eff["method"]) == set(cuebias.METHODS)
+    assert set(eff["method"]) == set(cuebias.METHODS) | set(cuebias.LEARNED)
     # with no cue, the content-free calibration changes nothing
     none = rec[(rec["condition"] == "none") & (rec["instruction"] == "plain")]
     assert np.allclose(none["m_cfc_grey"], none["m_plain"], atol=1e-5)

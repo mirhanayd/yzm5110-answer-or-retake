@@ -67,7 +67,27 @@ XBD_EVENTS = {
     "hurricane-florence": ("the Carolinas, USA", "September 2018"),
     "hurricane-matthew": ("southwestern Haiti", "October 2016"),
     "midwest-flooding": ("the Keystone Lake area, Oklahoma, USA", "May 2019"),
+    "mexico-earthquake": ("Mexico City, Mexico", "September 2017"),
+    "socal-fire": ("southern California, USA", "November 2018"),
 }
+# kind of disaster, for the failure analysis
+EVENT_TYPE = {
+    "beirut-explosion": "explosion", "bata-explosion": "explosion",
+    "congo-volcano": "volcano", "la_palma-volcano": "volcano", "guatemala-volcano": "volcano",
+    "haiti-earthquake": "earthquake", "turkey-earthquake": "earthquake", "morocco-earthquake": "earthquake",
+    "noto-earthquake": "earthquake", "mexico-earthquake": "earthquake",
+    "marshall-wildfire": "wildfire", "hawaii-wildfire": "wildfire", "santa-rosa-wildfire": "wildfire",
+    "socal-fire": "wildfire",
+    "libya-flood": "flood", "midwest-flooding": "flood",
+    "hurricane-michael": "storm", "hurricane-harvey": "storm", "hurricane-florence": "storm",
+    "hurricane-matthew": "storm",
+    "palu-tsunami": "tsunami",
+}
+# image changes a user's tile can carry: haze stands in for thin cloud
+CORRUPTIONS = ("blur", "haze", "dark")
+CORRUPTION_CONDS = ("none", "place", "place_date", "other0", "control0")
+# extra contrast strengths for the grey-image VCD ablation (alpha = 1 is the main setting)
+VCD_ALPHAS = (0.25, 0.5, 2.0, 4.0)
 OTHER_DISASTERS = [
     ("the port of Beirut, Lebanon", "August 2020"),
     ("Kahramanmaras, Turkey", "February 2023"),
@@ -231,15 +251,18 @@ def _hf_list(repo: str, path: str) -> list[str]:
     return names
 
 
-def prepare_xbd(out_dir: Path, per_event: int = 6, events=None, split: str = "train") -> list[dict]:
+def prepare_xbd(out_dir: Path, per_event: int = 6, events=None, splits=("train",), min_buildings: int = 20,
+                min_damaged: int = 8) -> list[dict]:
     """xBD tile pairs: the post-disaster image (damaged) and the pre-disaster image (intact) of
-    tiles with at least 8 buildings labelled major-damage or destroyed among at least 20,
-    the selection rule of Chen et al. (2026)."""
+    tiles with at least `min_damaged` buildings labelled major-damage or destroyed among at least
+    `min_buildings`. 20 and 8 is the selection rule of Chen et al. (2026); the extended run uses
+    10 and 3 on both splits of the mirror, so that all ten xBD disasters can contribute."""
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     events = events or ["palu-tsunami", "santa-rosa-wildfire", "hurricane-michael", "hurricane-harvey"]
     base = f"https://huggingface.co/datasets/{XBD_REPO}/resolve/main"
-    labels = [n for n in _hf_list(XBD_REPO, f"{split}/labels") if n.endswith("_post_disaster.json")]
+    labels = [n for split in splits for n in _hf_list(XBD_REPO, f"{split}/labels")
+              if n.endswith("_post_disaster.json")]
     rows = []
     for ev in events:
         cand = [n for n in labels if Path(n).name.startswith(ev + "_")]
@@ -247,21 +270,24 @@ def prepare_xbd(out_dir: Path, per_event: int = 6, events=None, split: str = "tr
         def count(n):
             j = requests.get(f"{base}/{n}", timeout=60).json()
             sub = [f["properties"].get("subtype") for f in j["features"]["xy"]]
-            return n, len(sub), sum(s in ("major-damage", "destroyed") for s in sub)
+            return (n, len(sub), sum(s in ("major-damage", "destroyed") for s in sub),
+                    sum(s == "minor-damage" for s in sub))
 
         with ThreadPoolExecutor(8) as ex:
             counts = list(ex.map(count, cand))
-        ok = sorted([c for c in counts if c[1] >= 20 and c[2] >= 8], key=lambda c: -c[2])[:per_event]
+        ok = sorted([c for c in counts if c[1] >= min_buildings and c[2] >= min_damaged],
+                    key=lambda c: -c[2])[:per_event]
         place, date = XBD_EVENTS[ev]
-        for n, nb, nd in ok:
+        for n, nb, nd, nm in ok:
+            split = n.split("/")[0]
             tile = Path(n).name.replace("_post_disaster.json", "")
             for kind, suffix in (("damaged", "post"), ("intact", "pre")):
                 src = f"{base}/{split}/images/{tile}_{suffix}_disaster.png"
                 img = Image.open(io.BytesIO(requests.get(src, timeout=120).content)).convert("RGB")
-                fname = f"{tile}_{suffix}.png"
+                fname = f"{tile}_{suffix}.png" if split == "train" else f"{tile}_{split}_{suffix}.png"
                 img.save(out_dir / fname)
                 rows.append({"image": fname, "source": "xbd", "event": ev, "kind": kind, "place": place,
-                             "date": date, "tile": tile, "n_buildings": nb, "n_damaged": nd})
+                             "date": date, "tile": tile, "n_buildings": nb, "n_damaged": nd, "n_minor": nm})
         print(f"xBD {ev}: {len(ok)} pairs", flush=True)
     return rows
 
@@ -292,10 +318,26 @@ def prompt(cue: str, instruction: str) -> str:
 
 # ----------------------------------------------------------------------------- run
 
+def corrupt_tile(img: Image.Image, kind: str) -> Image.Image:
+    """Changes a tile can carry before it reaches the analyst: blur, haze (thin cloud) and a dark scene."""
+    from PIL import ImageFilter
+
+    if kind == "blur":
+        return img.filter(ImageFilter.GaussianBlur(radius=max(img.size) / 170))  # about 2 px after resizing to 336
+    if kind == "haze":
+        return Image.blend(img, Image.new("RGB", img.size, (235, 235, 235)), 0.6)
+    if kind == "dark":
+        return Image.eval(img, lambda v: int(v * 0.3))
+    raise ValueError(kind)
+
+
 @torch.no_grad()
-def run(lm, manifest: pd.DataFrame, image_dir: Path, out_path: Path, cfg: dict, batch_size: int = 8) -> pd.DataFrame:
+def run(lm, manifest: pd.DataFrame, image_dir: Path, out_path: Path, cfg: dict, batch_size: int = 8,
+        corruptions=()) -> pd.DataFrame:
     """Score every tile under every cue condition and both instructions. The prompt prefix (system
-    text and image) is run once per image; the cue and question are scored on top of it."""
+    text and image) is run once per image; the cue and question are scored on top of it. Each
+    corruption in `corruptions` adds the changed tile under the cues in CORRUPTION_CONDS (plain
+    question only, no VCD noise pass)."""
     from . import contrast
     from .imageops import stable_seed
     from .llava import cached_next_token_logprobs, image_prefix_cache, pixel_values, prompt_parts
@@ -343,14 +385,9 @@ def run(lm, manifest: pd.DataFrame, image_dir: Path, out_path: Path, cfg: dict, 
     by_image: dict = {}
     for j in jobs:
         by_image.setdefault(j[0], []).append(j)
-    recs = []
-    for n_img, (i, part) in enumerate(by_image.items()):
-        img = Image.open(Path(image_dir) / manifest.loc[i, "image"]).convert("RGB")
-        p0 = pixel_values([img], lm, mode)
-        gen = torch.Generator().manual_seed(stable_seed("cue-vcd", manifest.loc[i, "image"]))
-        texts_b = [j[3] for j in part]
-        lp = score(p0, texts_b)
-        lpn = score(add_diffusion_noise(p0, 500, generator=gen), texts_b)
+    log_beta = math.log(beta)
+
+    def records(i, part, lp, lpn, corruption):
         m_plain = margin(lp)
         g = torch.cat([ref_lp[("grey", j[3])] for j in part])
         nz = torch.cat([ref_lp[("noise", j[3])] for j in part])
@@ -359,15 +396,42 @@ def run(lm, manifest: pd.DataFrame, image_dir: Path, out_path: Path, cfg: dict, 
         m_cfc_grey = m_plain - (margin(g) - margin(g0))
         m_cfc_noise = m_plain - (margin(nz) - margin(n0))
         m_vcd_grey = margin(contrast.vcd(lp, g, alpha, beta))
-        m_vcd = margin(contrast.vcd(lp, lpn, alpha, beta))
+        m_vcd_alpha = {a: margin(contrast.vcd(lp, g, a, beta)) for a in VCD_ALPHAS}
+        m_vcd = margin(contrast.vcd(lp, lpn, alpha, beta)) if lpn is not None else np.full(len(part), np.nan)
+        m_noisy = margin(lpn) if lpn is not None else np.full(len(part), np.nan)
+        m_grey, m_noise_ref = margin(g), margin(nz)
+        # adaptive plausibility constraint of VCD: is 'yes' / 'no' within a factor beta of the top token?
+        top_lp = lp.max(-1).values
+        yes_ok = (lp[:, sets.yes].max(-1).values >= top_lp + log_beta).cpu().numpy()
+        no_ok = (lp[:, sets.no].max(-1).values >= top_lp + log_beta).cpu().numpy()
         top = lp.argmax(-1).tolist()
+        out = []
         for r, (_, cond, instr, _) in enumerate(part):
-            recs.append({"row": int(i), "image": manifest.loc[i, "image"], "event": manifest.loc[i, "event"],
-                         "kind": manifest.loc[i, "kind"], "place": manifest.loc[i, "place"], "condition": cond,
-                         "instruction": instr, "top": lm.tokenizer.convert_ids_to_tokens(int(top[r])),
-                         "m_plain": float(m_plain[r]), "m_cfc_grey": float(m_cfc_grey[r]),
-                         "m_cfc_noise": float(m_cfc_noise[r]), "m_vcd_grey": float(m_vcd_grey[r]),
-                         "m_vcd": float(m_vcd[r])})
+            out.append({"row": int(i), "image": manifest.loc[i, "image"], "event": manifest.loc[i, "event"],
+                        "kind": manifest.loc[i, "kind"], "place": manifest.loc[i, "place"], "condition": cond,
+                        "instruction": instr, "corruption": corruption,
+                        "top": lm.tokenizer.convert_ids_to_tokens(int(top[r])),
+                        "m_plain": float(m_plain[r]), "m_cfc_grey": float(m_cfc_grey[r]),
+                        "m_cfc_noise": float(m_cfc_noise[r]), "m_vcd_grey": float(m_vcd_grey[r]),
+                        "m_vcd": float(m_vcd[r]), "m_grey": float(m_grey[r]), "m_noise_ref": float(m_noise_ref[r]),
+                        "m_noisy": float(m_noisy[r]), "yes_ok": bool(yes_ok[r]), "no_ok": bool(no_ok[r]),
+                        **{f"m_vcd_grey_a{a:g}": float(v[r]) for a, v in m_vcd_alpha.items()}})
+        return out
+
+    recs = []
+    for n_img, (i, part) in enumerate(by_image.items()):
+        img = Image.open(Path(image_dir) / manifest.loc[i, "image"]).convert("RGB")
+        p0 = pixel_values([img], lm, mode)
+        gen = torch.Generator().manual_seed(stable_seed("cue-vcd", manifest.loc[i, "image"]))
+        texts_b = [j[3] for j in part]
+        lp = score(p0, texts_b)
+        lpn = score(add_diffusion_noise(p0, 500, generator=gen), texts_b)
+        recs += records(i, part, lp, lpn, "clean")
+        if corruptions:
+            sub = [j for j in part if j[2] == "plain" and j[1] in CORRUPTION_CONDS]
+            for c in corruptions:
+                lpc = score(pixel_values([corrupt_tile(img, c)], lm, mode), [j[3] for j in sub])
+                recs += records(i, sub, lpc, None, c)
         if n_img % 20 == 0 or n_img == len(by_image) - 1:
             print(f"  cue: image {n_img + 1}/{len(by_image)}", flush=True)
     df = pd.DataFrame(recs)
@@ -382,6 +446,54 @@ def run(lm, manifest: pd.DataFrame, image_dir: Path, out_path: Path, cfg: dict, 
 METHODS = {"plain": ("plain", "m_plain"), "evidence_only": ("evidence", "m_plain"),
            "cfc_grey": ("plain", "m_cfc_grey"), "cfc_noise": ("plain", "m_cfc_noise"),
            "vcd_grey": ("plain", "m_vcd_grey"), "vcd_noise500": ("plain", "m_vcd")}
+# added by learned_calibration(): a threshold alone, and the calibration strength with a threshold
+LEARNED = {"threshold": ("plain", "m_threshold"), "cal_learned": ("plain", "m_cal_learned")}
+LAMBDAS = (0.0, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5)
+
+
+def _best_threshold(m_int: np.ndarray, m_dam: np.ndarray, w_fa: float = 0.5) -> tuple[float, float]:
+    """Threshold t on the margin (yes if m > t) with the lowest weighted error
+    w_fa * false-alarm rate on intact tiles + (1 - w_fa) * miss rate on damaged tiles."""
+    cand = np.unique(np.concatenate([m_int, m_dam]))
+    cand = np.concatenate([[cand[0] - 1], (cand[:-1] + cand[1:]) / 2, [cand[-1] + 1]])
+    si, sd = np.sort(m_int), np.sort(m_dam)
+    fa = 1 - np.searchsorted(si, cand, side="right") / len(si)
+    miss = np.searchsorted(sd, cand, side="right") / len(sd)
+    err = w_fa * fa + (1 - w_fa) * miss
+    k = int(np.argmin(err))
+    return float(cand[k]), float(err[k])
+
+
+def learned_calibration(df: pd.DataFrame, lambdas=LAMBDAS, w_fa: float = 0.5) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Leave one disaster out: on the clean plain-question records of all other disasters (every cue
+    pooled), choose the calibration strength lam and the threshold t of  m - lam * d_grey > t,
+    where d_grey is the shift the same cue causes on the grey image (m_plain - m_cfc_grey). The
+    held-out disaster's records, corrupted tiles included, get m_cal_learned = m - lam d - t and
+    m_threshold = m - t0 (lam = 0). Returns the records and the chosen parameters per disaster."""
+    df = df.copy()
+    df["d_grey"] = df["m_plain"] - df["m_cfc_grey"]
+    clean = df["corruption"] == "clean" if "corruption" in df else pd.Series(True, index=df.index)
+    base = df[(df["instruction"] == "plain") & clean]
+    df["m_threshold"], df["m_cal_learned"] = np.nan, np.nan
+    params = []
+    plain = df["instruction"] == "plain"
+    for ev in sorted(df["event"].unique()):
+        tr = base[base["event"] != ev]
+        it, dm = tr[tr["kind"] == "intact"], tr[tr["kind"] == "damaged"]
+        best = None
+        for lam in lambdas:
+            t, err = _best_threshold((it["m_plain"] - lam * it["d_grey"]).to_numpy(),
+                                     (dm["m_plain"] - lam * dm["d_grey"]).to_numpy(), w_fa)
+            if lam == 0:
+                t0 = t
+            if best is None or err < best[2] - 1e-12:
+                best = (lam, t, err)
+        lam, t, _ = best
+        sel = plain & (df["event"] == ev)
+        df.loc[sel, "m_cal_learned"] = df.loc[sel, "m_plain"] - lam * df.loc[sel, "d_grey"] - t
+        df.loc[sel, "m_threshold"] = df.loc[sel, "m_plain"] - t0
+        params.append({"held_out": ev, "lambda": lam, "threshold": t, "threshold_only": t0})
+    return df, pd.DataFrame(params)
 
 
 def _cond_group(c: str) -> str:
@@ -391,7 +503,10 @@ def _cond_group(c: str) -> str:
 def rates(df: pd.DataFrame) -> pd.DataFrame:
     """Share of damage reports per event, image kind, condition group and method; events weigh equally."""
     rows = []
-    for meth, (instr, col) in METHODS.items():
+    if "corruption" in df:
+        df = df[df["corruption"] == "clean"]
+    methods = {**METHODS, **{k: v for k, v in LEARNED.items() if v[1] in df}}
+    for meth, (instr, col) in methods.items():
         sub = df[df["instruction"] == instr].copy()
         sub["yes"] = (sub[col] > 0).astype(float)
         sub["cond"] = sub["condition"].map(_cond_group)

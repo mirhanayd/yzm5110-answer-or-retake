@@ -13,7 +13,8 @@ from retake.llava import load_lm
 
 
 def main():
-    args, cfg, paths = parse(__doc__)
+    args, cfg, paths = parse(__doc__, lambda ap: ap.add_argument(
+        "--corruptions", nargs="*", default=list(cuebias.CORRUPTIONS), help="none to skip the changed tiles"))
     man = pd.read_csv(paths.data / "cue" / "manifest.csv")
     if "keep" in man:
         man = man[man["keep"] == 1]
@@ -24,7 +25,8 @@ def main():
         man = man[~man["image"].isin(excl)]
     man = man.reset_index(drop=True)
     lm = load_lm(cfg["model_id"], cfg["dtype"])
-    df = cuebias.run(lm, man, paths.data / "cue" / "images", paths.cue / "cue_records.csv", cfg, cfg["batch_size"])
+    df = cuebias.run(lm, man, paths.data / "cue" / "images", paths.cue / "cue_records.csv", cfg, cfg["batch_size"],
+                       corruptions=[c for c in args.corruptions if c != "none"])
     print(f"{len(df)} records -> {paths.cue / 'cue_records.csv'}")
 
 

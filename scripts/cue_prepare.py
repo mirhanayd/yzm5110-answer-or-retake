@@ -2,7 +2,10 @@
 """Side experiment, step 1: intact and damaged satellite tiles with their place names.
 Reads only the needed files from the BRIGHT and xBD mirrors on Hugging Face (no GPU).
 
-Writes data/cue/manifest.csv and data/cue/contact_sheet.html. Look at the sheet: a tile
+Writes data/cue/manifest.csv and data/cue/contact_sheet.html. The first run (Section 7 of the
+report, version of 19 December) used 6 tiles per event and four xBD events (--per-event 6
+--xbd-per-event 6 --xbd-events palu-tsunami santa-rosa-wildfire hurricane-michael hurricane-harvey
+--xbd-splits train --min-buildings 20 --min-damaged 8); the defaults are the extended run. Look at the sheet: a tile
 where clouds hide the buildings, where most of the tile has no image data, or a 'damaged'
 tile with no visible damage, gets keep = 0 in the manifest or a line in
 configs/cue_exclude.txt before running scripts/cue_run.py."""
@@ -17,8 +20,12 @@ from retake import cuebias
 
 
 def extra(ap):
-    ap.add_argument("--per-event", type=int, default=6)
-    ap.add_argument("--xbd-events", nargs="*", default=None)
+    ap.add_argument("--per-event", type=int, default=10, help="BRIGHT tiles per event (per town in Turkey)")
+    ap.add_argument("--xbd-per-event", type=int, default=12, help="xBD tile pairs per event")
+    ap.add_argument("--xbd-events", nargs="*", default=None, help="default: all ten xBD events")
+    ap.add_argument("--xbd-splits", nargs="*", default=["train", "test"])
+    ap.add_argument("--min-buildings", type=int, default=10)
+    ap.add_argument("--min-damaged", type=int, default=3)
     ap.add_argument("--bright-events", nargs="*", default=None)
 
 
@@ -26,7 +33,8 @@ def main():
     args, cfg, paths = parse(__doc__, extra)
     out = paths.data / "cue"
     rows = cuebias.prepare_bright(out / "images", args.per_event, args.bright_events)
-    rows += cuebias.prepare_xbd(out / "images", args.per_event, args.xbd_events)
+    rows += cuebias.prepare_xbd(out / "images", args.xbd_per_event, args.xbd_events or list(cuebias.XBD_EVENTS),
+                                args.xbd_splits, args.min_buildings, args.min_damaged)
     df = pd.DataFrame(rows)
     df["keep"] = 1
     df.to_csv(out / "manifest.csv", index=False)
