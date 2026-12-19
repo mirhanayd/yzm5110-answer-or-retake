@@ -1,0 +1,11 @@
+{
+ "n_questions": 96,
+ "n_images": 26,
+ "max_abs_margin_diff": 0.0312,
+ "mean_abs_margin_diff": 0.00667,
+ "same_answer": "96/96",
+ "seconds_full_prompt": 29.77,
+ "seconds_cached": 8.29,
+ "speedup": 3.59,
+ "gpu": "NVIDIA L4"
+}

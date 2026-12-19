@@ -1,0 +1,59 @@
+{
+ "typical": [
+  {
+   "qid": "15283_19_1",
+   "file": "VizWiz_train_00015283.jpg",
+   "category": "television"
+  },
+  {
+   "qid": "21542_35_1",
+   "file": "VizWiz_train_00021542.jpg",
+   "category": "cat"
+  },
+  {
+   "qid": "18351_14_1",
+   "file": "VizWiz_train_00018351.jpg",
+   "category": "plate"
+  }
+ ],
+ "retake": [
+  {
+   "qid": "24961_39_1",
+   "file": "VizWiz_val_00001530.jpg",
+   "category": "person",
+   "dominant_flaw": "BLR"
+  },
+  {
+   "qid": "6240_39_1",
+   "file": "VizWiz_train_00006240.jpg",
+   "category": "person",
+   "dominant_flaw": "FRM"
+  },
+  {
+   "qid": "27233_39_0",
+   "file": "VizWiz_val_00003802.jpg",
+   "category": "person",
+   "dominant_flaw": "FRM"
+  }
+ ],
+ "failure": [
+  {
+   "qid": "14873_19_0",
+   "file": "VizWiz_train_00014873.jpg",
+   "category": "television",
+   "label": 0
+  },
+  {
+   "qid": "11066_39_1",
+   "file": "VizWiz_train_00011066.jpg",
+   "category": "person",
+   "label": 1
+  },
+  {
+   "qid": "24468_39_1",
+   "file": "VizWiz_val_00001037.jpg",
+   "category": "person",
+   "label": 1
+  }
+ ]
+}

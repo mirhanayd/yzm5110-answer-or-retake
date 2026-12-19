@@ -1,0 +1,58 @@
+{
+ "sessions": [
+  {
+   "passes": [
+    "clean",
+    "guided",
+    "n500"
+   ],
+   "rules": [
+    "regular",
+    "guided_direct",
+    "vcd500",
+    "ipvcd500"
+   ],
+   "n_new": 11041,
+   "seconds": 2711.8,
+   "batch_size": 8,
+   "prefix_cache": true,
+   "image_mode": "pad",
+   "alpha": 1.0,
+   "beta": 0.1,
+   "noise_seed": 1,
+   "token_sets": {
+    "yes": [
+     3869,
+     4874,
+     22483
+    ],
+    "no": [
+     1939,
+     694,
+     11698
+    ],
+    "abstain": [
+     9815,
+     853,
+     9644
+    ],
+    "names": {
+     "3869": "\u2581Yes",
+     "4874": "\u2581yes",
+     "22483": "\u2581YES",
+     "1939": "\u2581No",
+     "694": "\u2581no",
+     "11698": "\u2581NO",
+     "9815": "\u2581unknown",
+     "853": "\u2581Un",
+     "9644": "\u2581uns"
+    }
+   },
+   "device": "cuda",
+   "dtype": "torch.float16",
+   "gpu": "NVIDIA L4",
+   "peak_mem_gb": 17.63,
+   "torch": "2.14.1+cu130"
+  }
+ ]
+}

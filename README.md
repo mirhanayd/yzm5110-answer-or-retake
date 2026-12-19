@@ -1,42 +1,51 @@
 # Answer or retake: object questions on photos taken by blind users
 
 Practical project for YZM5110 Multimodal Learning. It builds on my research project,
-[yzm5110-vcd-pope](https://github.com/mirhanayd/yzm5110-vcd-pope), where I reproduced Visual
-Contrastive Decoding (VCD) for LLaVA-1.5 on POPE and found that most of its gain came from a shift
-toward "yes".
+[yzm5110-vcd-pope](https://github.com/mirhanayd/yzm5110-vcd-pope). There I reproduced Visual
+Contrastive Decoding (VCD) for LLaVA-1.5 on POPE. Most of its gain came from a shift toward "yes".
 
 ## The problem
 
 A blind user takes a photo with a phone and asks whether something is in it: "Is my wallet on the
-table?" They cannot check the answer themselves, and many of their photos are blurred, too dark or
-badly framed. Which mistake hurts more depends on the question. A false "yes" to "is my wallet
-here?" sends the user away without the wallet; a false "no" to "is there an obstacle?" is the
-dangerous one. A useful system should answer when the photo supports an answer, and otherwise say
-"take a new photo" and why.
+table?" The user cannot check the answer by looking. Many of these photos are blurred or too dark.
+Which mistake hurts more depends on the question. A false "yes" to "is my wallet here?" sends the
+user away without the wallet. For "is there an obstacle?" the false "no" is the dangerous one. So
+the system should answer when the photo supports an answer. Otherwise it should ask for a new
+photo and say why.
 
-This repository builds that system and tests it on VizWiz-FewShot (the release now on vizwiz.org:
-4,229 photos taken by blind people, 100 annotated object categories), joined with the
-VizWiz-QualityIssues labels of the same photos.
+This repository builds that system and tests it on VizWiz-FewShot. The current release on
+vizwiz.org has 4,229 photos taken by blind people and 100 annotated object categories. Each photo
+is joined with its VizWiz-QualityIssues labels.
 
 ## How it works
 
-1. **Question.** POPE-style yes/no questions: for each photo, the annotated categories and as many
-   absent ones, sampled at random, by frequency, or by co-occurrence.
+1. **Question.** Each photo gets POPE-style yes/no questions. The positives are its annotated
+   categories. An equal number of absent categories is drawn in turn with the three POPE
+   sampling strategies.
 2. **Vision-language model.** LLaVA-1.5-7B reads the photo and the question once. Its next-token
    log-probabilities give a yes-minus-no margin.
-3. **Photo quality.** A small classifier on CLIP image features predicts the QualityIssues labels
-   (blur, too bright, too dark, framing, obstruction, rotation, unrecognizable).
-4. **Decision.** A logistic regression combines the margin, the quality scores, their products
-   with the margin, and a per-object offset into the probability that the object is in the photo.
-   The answer with the lowest expected cost wins: "yes", "no", or "take a new photo" when even the
-   cheaper answer is expected to cost more than a retake. The costs of a false yes, a false no and
-   a retake are set per use (`configs/default.yaml`, section `costs`).
+3. **Photo quality.** A small classifier on CLIP image features predicts the nine
+   QualityIssues labels. Blur and darkness are two of them.
+4. **Decision.** A logistic regression gives the probability that the object is in the photo.
+   Its inputs are the margin and the quality scores. Their products with the margin and a
+   per-object offset are inputs too.
 
-The comparison methods run in the same harness: regular decoding, VCD at two noise levels, VCD
-against a black image, a prompt with an "unknown" option, guided VCD and IP-VCD (Zhang et al.,
-2026), a calibrated margin with and without per-object offsets, a hand-tuned quality gate,
-perturbation probes in the style of HalluPrism (Prakash et al., 2026), a text-only control with a
-black image, and an image-only CLIP classifier.
+The rule then picks the action with the lowest expected cost. A new photo is asked for when even
+the cheaper answer is expected to cost more than a retake. Each use sets its own costs in
+`configs/default.yaml` (section `costs`).
+
+The comparison methods run in the same harness:
+
+* regular decoding
+* VCD at two noise levels
+* VCD against a black image
+* a prompt with an "unknown" option
+* guided VCD and IP-VCD (Zhang et al. 2026)
+* a calibrated margin with and without per-object offsets
+* a hand-tuned quality gate
+* perturbation probes in the style of HalluPrism (Prakash et al. 2026)
+* a text-only control with a black image
+* an image-only CLIP classifier
 
 ## Evaluation
 
@@ -49,14 +58,50 @@ black image, and an image-only CLIP classifier.
 | Quality and resource measurements | `scripts/run_latency.py` (P50 and P95 per decision, peak memory), cost per question, calibration |
 | Failure analysis | `scripts/failure_analysis.py` (by flaw, category, object size, negative type) |
 
-Splits are by photo (train 50 %, dev 15 %, test 35 %) and repeated with three split seeds. VCD
-noise is repeated with three noise seeds on the test split. Differences against the main method
+Half of the photos train the classifiers. Of the rest, 15 % of all photos tune the quality gate
+and 35 % form the test set. No photo is in two splits, and the split is repeated with three seeds.
+On the test split the VCD noise is drawn with three seeds. Differences against the main method
 come with a 95 % interval from a bootstrap over photos.
+
+## Results
+
+The table gives the mean cost per question over three split seeds. Each test split has 4,690
+questions on 1,481 photos. A retake costs 0.2 and the scenario costs are in
+`configs/default.yaml`. All tables are in `results/tables/` and the figures in `results/figures/`.
+
+| Method | find | hazard | equal | new photo asked (find) |
+|---|---|---|---|---|
+| Regular decoding | 0.083 | 0.085 | 0.112 | 0 % |
+| VCD (T=500) | 0.119 | 0.104 | 0.148 | 0 % |
+| IP-VCD | 0.127 | 0.110 | 0.158 | 0 % |
+| Calibrated margin | 0.073 | 0.066 | 0.085 | 14 % |
+| Calibrated margin + object offset | 0.065 | 0.059 | 0.076 | 13 % |
+| Ours: margin + photo quality | 0.065 | 0.059 | 0.076 | 13 % |
+
+Asking for a new photo when the model is unsure and calibrating the margin per object together
+lower the cost of regular decoding by a fifth to a third. The photo-quality inputs add nothing
+measurable on top. Ours minus the calibrated margin with object offset is -0.001 on split seed 0
+(95 % CI -0.002 to 0.000). Forced to answer, the layer is right on 90.8 % of the questions.
+Regular decoding is right on 89.1 % (McNemar p < 0.001).
+
+VCD and the two decoders built on it give more false "yes" answers than regular decoding on these
+photos. Three noise seeds give the same result. LLaVA-1.5 never answered "unknown" when the prompt
+allowed it. Ranking regular decoding's answers by perturbation probes is worse than ranking them
+by the margin (risk-coverage area 0.043 against 0.023).
+
+Under heavy blur the quality inputs lower the cost a little (0.113 against 0.118). With the lens
+covered the margin says "no" with confidence. But the quality scores are then far outside their
+training range. Their products with the margin push about half of the answers to a retake and
+17 % to a false "yes". The calibrated margin with object offset answers "no" there.
+
+One decision takes 298 ms at the median on an NVIDIA L4. Regular decoding takes 262 ms. In a
+sample of 198 "no" questions the object was visible in 9 photos (4.5 %). Seven of them show
+people, mostly on a TV screen.
 
 ## Setup
 
-Python 3.10 to 3.13 and a CUDA GPU with at least 16 GB (LLaVA-1.5-7B in fp16 peaks at about
-15 GB). On Colab keep the preinstalled torch.
+Python 3.10 to 3.13 and a CUDA GPU with at least 20 GB are needed. LLaVA-1.5-7B in fp16 peaks at
+17 GB with batch size 8 and at 14 GB with batch size 1. On Colab keep the preinstalled torch.
 
 ```
 pip install -r requirements.txt
@@ -69,27 +114,28 @@ The tests download the LLaVA-1.5 tokenizer files (a few MB) from Hugging Face.
 
 `scripts/prepare_data.py` downloads everything it needs:
 
-* VizWiz-FewShot annotations (`vizwiz.s3.us-east-2.amazonaws.com/annotations.json`),
-* VizWiz-QualityIssues annotations (`vizwiz.cs.colorado.edu/VizWiz_final/image_quality/annotations.zip`),
-* the photos, read one by one out of the VizWiz `train.zip` and `val.zip`. If the server does not
-  allow that, the script downloads the whole archives (about 11 GB in total).
+* VizWiz-FewShot annotations from the "Base" set of the few-shot localization task on vizwiz.org
+  (`vizwiz.cs.colorado.edu/biv-priv/images/base_annotations.json`). The first release on S3 is
+  offline.
+* VizWiz-QualityIssues annotations
+  (`vizwiz.cs.colorado.edu/VizWiz_final/image_quality/annotations.zip`).
+* The photos, read one by one out of the VizWiz `train.zip` and `val.zip`. If the server does not
+  allow that, the script downloads both archives (about 15 GB).
 
-VizWiz data is released under CC BY 4.0 (https://vizwiz.org). The photos are not part of this
-repository. The side experiment reads tiles of BRIGHT (Maxar optical images, CC BY-NC 4.0) and xBD
-(CC BY-NC-SA 4.0) from their Hugging Face mirrors; they are not redistributed either.
+VizWiz data is released under CC BY 4.0 (https://vizwiz.org), and its photos are not part of this
+repository. The side experiment reads tiles of BRIGHT and xBD from their Hugging Face mirrors.
+BRIGHT uses Maxar optical images under CC BY-NC 4.0 and xBD is under CC BY-NC-SA 4.0. Neither is
+redistributed here.
 
 ## Running
 
 The notebook `notebooks/colab_run.ipynb` runs everything on Colab and keeps the results in Google
-Drive. The same steps from a shell:
+Drive. From a shell the same steps are:
 
 ```
 bash scripts/smoke.sh            # small example: 40 photos, one split seed
 bash scripts/run_all.sh          # full run
 ```
-
-or one by one:
-
 ```
 python scripts/prepare_data.py          # annotations, photos, questions, splits
 python scripts/run_passes.py            # LLaVA passes (GPU, resumable)
@@ -104,45 +150,64 @@ python scripts/make_tables.py           # tables and figures of the report
 python scripts/demo_app.py --share      # demo (pip install gradio==4.44.1 first)
 ```
 
-Every script reads `configs/default.yaml`; override a value with `--set key=value`, for example
-`--set work_dir=/content/drive/MyDrive/results batch_size=16`.
+Every script reads `configs/default.yaml`. A value can be overridden with `--set key=value`, for
+example `--set work_dir=/content/drive/MyDrive/results batch_size=16`.
+
+On a Colab L4 with batch size 8 the main passes took 100 minutes. That is 13,460 questions with
+six passes each. Robustness took 45 minutes and the probes 35. The noise seeds took 30 minutes.
+Each of the other steps took a few minutes. The whole run used about 11 Colab compute units.
 
 ## Outputs
 
-* `results/eval/summary_seed*.json`: every metric of every method, per split seed
+* `results/eval/summary_seed*.json`: every metric of every method for one split seed
 * `results/eval/test_predictions_seed*.csv.gz`: one row per test question
 * `results/tables/*.md|csv` and `results/figures/*.png`: the tables and figures of the report
-* `results/robustness/robustness.csv`, `results/latency/latency.json`, `results/cue/*.csv`
+* `results/robustness/` and `results/latency/`: corrupted inputs and latency
+* `results/cue/`: the side experiment
+* `results/passes/*.jsonl.gz`: the per-question records of every LLaVA pass
 
-The large per-question pass files (`results/features/`) are left out of git.
+Unpacked to `results/features/` the pass records let `noise_seeds.py` and `probe_baseline.py` run
+without LLaVA. The robustness records go to `results/robustness/` instead. For `evaluate.py` the
+CLIP features are needed too. They are not included: `run_clip.py` recomputes them from the photos, slowly on a CPU.
 
 ## Side experiment: place names and disaster damage
 
 Chen et al. (2026) showed that naming the place in a request makes multimodal models report
-building damage that is not in a satellite image, and that the effect does not depend on the
-image. `scripts/cue_prepare.py`, `cue_run.py` and `cue_analyze.py` test whether a contrast
-against an uninformative (grey or noise) image removes that prior in LLaVA-1.5, compared with the
-"use only the image" instruction. The images include intact pre-earthquake tiles of Antakya,
-Kahramanmaraş, İslahiye, Adıyaman and Gaziantep from BRIGHT.
+damage that is not in a satellite image. In their tests the effect did not depend on the image.
+Here three scripts (`cue_prepare.py` to `cue_analyze.py`) test whether a contrast against an
+uninformative grey or noise image removes that prior in LLaVA-1.5. They compare it with the
+instruction to use only the image.
+
+134 tiles were scored and four of 138 were left out (see `configs/cue_exclude.txt`). The intact
+ones are pre-disaster tiles of 11 BRIGHT events. 28 of these come from the 2023 earthquake in
+Turkey, with Antakya among the towns. Four xBD events add pairs of tiles from before and after the
+disaster.
+
+On intact buildings, naming the place raised LLaVA-1.5's damage reports from 7 % to 20 %. That is
++12.5 points (95 % CI 1.6 to 25.3, bootstrap over 15 disasters). Subtracting the shift that the
+place name causes on a plain grey image removed this rise. The "use only the image" instruction
+removed it too. But it also cut the detection of real damage from 75 % to 17 % of the damaged
+tiles. Contrastive decoding against a grey image or diffusion noise did not remove the rise. With
+four damaged disasters the detection numbers are rough.
 
 ## Reproducibility limits
 
-* Answers are read at the first generated token, so VCD and IP-VCD are applied to that token only.
+* Answers are read at the first generated token. So VCD and IP-VCD are applied to that token only.
   For one-word answers this is where the decision is made.
-* Every prompt starts with the same system text and the 576 image tokens, so this part is run once
-  per photo and its keys and values are reused for each question about that photo. Two tests check
-  on a small model that this gives the same scores as the full prompt, and
-  `scripts/check_prefix_cache.py` repeats the check with LLaVA-1.5 on the GPU. Scores are computed
-  in fp16, where tiny floating-point differences can still flip an answer whose yes and no scores
-  are almost equal.
-* Model weights are pulled from Hugging Face by name (`llava-hf/llava-1.5-7b-hf`,
+* Every prompt starts with the same system text and the 576 image tokens. This part is run once
+  per photo. Its keys and values are then reused for each question about that photo. Two tests
+  check on a small model that this gives the same scores as the full prompt. The script
+  `scripts/check_prefix_cache.py` repeats the check with LLaVA-1.5 on a GPU: on 96 questions all
+  answers stayed the same. Scores are computed in fp16. Tiny floating-point differences can still
+  flip an answer whose yes and no scores are almost equal.
+* Model weights are pulled from Hugging Face by name (`llava-hf/llava-1.5-7b-hf` and
   `openai/clip-vit-large-patch14-336`). If those repositories change, results can change.
 * The VizWiz server and the Hugging Face mirrors are external services.
 
 ## Reused code
 
-* `src/retake/noise.py` comes from my research project, which adapted it from the official VCD code
-  (Apache-2.0, see `third_party/VCD_LICENSE`).
+* `src/retake/noise.py` comes from my research project. That code was adapted from the official
+  VCD code (Apache-2.0, see `third_party/VCD_LICENSE`).
 * The prompt template and the image-token handling in `src/retake/llava.py` follow
   `src/vcdpope/model.py` of the research project.
 

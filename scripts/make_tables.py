@@ -50,6 +50,12 @@ STYLE = {  # colour, line style, marker
     "quality_gate": ("#B26200", "-.", "^"),
     "raw": ("#8C8C8C", (0, (1, 1)), "d"),
 }
+FLAW_NAMES = {"NON": "no flaw", "BLR": "blurred", "BRT": "too bright", "DRK": "too dark", "FRM": "badly framed",
+              "OBS": "obstructed", "ROT": "rotated", "OTH": "other flaw"}
+CORRUPTION_NAMES = {"clean": "clean", "blur:3": "light blur", "blur:8": "heavy blur", "dark:0.25": "dark",
+                    "dark:0.1": "very dark", "bright:0.6": "washed out", "bright:0.85": "very washed out",
+                    "rot:90": "rotated 90°", "rot:180": "rotated 180°", "black": "lens covered (black)",
+                    "occlude": "object covered", "frameout": "object out of frame", "leading": "leading question"}
 FIXED_MARK = {"regular": "x", "vcd500": "D", "vcd999": "d", "ipvcd500": "P", "guided_direct": "*", "gvcd500": "h",
               "blankvcd": "X"}
 
@@ -166,8 +172,8 @@ def fig_cost_curves(sums, cfg, out: Path):
         ax.margins(0.04)
         ax.set_ylim(bottom=0)
     axes[0].set_ylabel("Cost per question")
-    axes[0].annotate("↓ lower = better", xy=(0.02, 0.98), xycoords="axes fraction", va="top", fontsize=8,
-                     color="#6B6B6B")
+    axes[0].annotate("↓ lower = better", xy=(0.98, 0.98), xycoords="axes fraction", va="top", ha="right",
+                     fontsize=8, color="#6B6B6B")
     handles, labels = axes[0].get_legend_handles_labels()
     lax.legend(handles, labels, loc="center", ncol=3)
     fig.savefig(out)
@@ -190,7 +196,7 @@ def fig_by_flaw(sums, scen, out: Path):
         col = STYLE[OURS][0] if m == OURS else "#6B6B6B"
         ax.plot(xs, ys, ls="none", marker=marks[m], color=col, ms=4.5 if m == OURS else 3.5, label=NAMES[m])
     n = S[methods[0]]
-    ax.set_yticks(range(len(flaws)), [f"{f} (n={n[f]['n']})" for f in flaws])
+    ax.set_yticks(range(len(flaws)), [f"{FLAW_NAMES.get(f, f)} (n={n[f]['n']})" for f in flaws])
     ax.set_xlabel("Cost per question")
     ax.margins(x=0.05)
     ax.invert_yaxis()
@@ -219,7 +225,8 @@ def fig_robustness(rob: pd.DataFrame, scen: str, out: Path):
         ax.margins(x=0.05)
     n = sub.drop_duplicates("corruption").set_index("corruption")["n"]
     for ax in axes:
-        ax.set_yticks(range(len(order)), [f"{c} (n={n[c]})" for c in order] if ax is axes[0] else [])
+        ax.set_yticks(range(len(order)), [f"{CORRUPTION_NAMES.get(c, c)} (n={n[c]})" for c in order]
+                      if ax is axes[0] else [])
         ax.invert_yaxis()
     axes[0].set_title("Clean test photos, corrupted on purpose")
     lax.legend(*axes[0].get_legend_handles_labels(), loc="center", ncol=3)
@@ -241,7 +248,11 @@ def fig_latency(lat: dict, sums, cfg, scen: str, out: Path):
         x, y = lat[name]["p50_ms"], e["curve"][k]["cost"]
         is_ours = name.startswith("ours")
         ax.plot(x, y, marker="o", ls="none", color=STYLE[OURS][0] if is_ours else "#6B6B6B", ms=5)
-        ax.annotate(name.split(" (")[0], (x, y), xytext=(4, 3), textcoords="offset points", fontsize=8)
+        label = name.split(" (")[0]
+        if label == "regular":  # sits next to the guided prompt; put its label below left
+            ax.annotate(label, (x, y), xytext=(-4, -9), textcoords="offset points", fontsize=8, ha="right")
+        else:
+            ax.annotate(label, (x, y), xytext=(4, 3), textcoords="offset points", fontsize=8)
     ax.set_xlabel("Median latency per decision (ms, batch size 1)")
     ax.set_ylabel("Cost per question")
     ax.set_xlim(left=0)

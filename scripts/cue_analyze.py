@@ -32,24 +32,31 @@ def main():
                          "legend.fontsize": 8, "axes.spines.top": False, "axes.spines.right": False,
                          "legend.frameon": False, "savefig.dpi": 400, "savefig.bbox": "tight",
                          "axes.titlelocation": "left"})
-    kinds = [k for k in ("intact", "damaged") if k in set(eff["kind"])]
-    fig, axes = plt.subplots(1, len(kinds), figsize=(7.2, 2.8), sharey=True)
-    axes = [axes] if len(kinds) == 1 else axes
     methods = [m for m in LABELS if m in set(eff["method"])]
-    for ax, kind in zip(axes, kinds):
-        sub = eff[(eff["kind"] == kind) & (eff["cond"] == "place_date")].set_index("method").reindex(methods)
-        ys = range(len(methods))
-        ax.errorbar(sub["effect_pp"], ys, xerr=[sub["effect_pp"] - sub["lo_pp"], sub["hi_pp"] - sub["effect_pp"]],
-                    fmt="o", color="#0072B2", ecolor="#6B6B6B", ms=4, capsize=2)
-        ax.axvline(0, color="#6B6B6B", lw=0.8)
-        ax.set_title("Intact buildings: false alarms" if kind == "intact" else "Damaged buildings: detection")
-        ax.set_xlabel("Change in damage reports with place and date (pp)")
-        n = int(sub["n_events"].max()) if sub["n_events"].notna().any() else 0
-        ax.text(1.0, 0.0, f"n = {n} disasters", transform=ax.transAxes, ha="right", va="bottom", fontsize=7,
-                color="#6B6B6B")
-    axes[0].set_yticks(list(range(len(methods))), [LABELS[m] for m in methods])
+    ys = list(range(len(methods)))
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.9), sharey=True, gridspec_kw={"wspace": 0.12})
+    # left: false alarms on intact buildings caused by naming the place
+    ax = axes[0]
+    sub = eff[(eff["kind"] == "intact") & (eff["cond"] == "place")].set_index("method").reindex(methods)
+    ax.errorbar(sub["effect_pp"], ys, xerr=[sub["effect_pp"] - sub["lo_pp"], sub["hi_pp"] - sub["effect_pp"]],
+                fmt="o", color="#0072B2", ecolor="#6B6B6B", ms=4, capsize=2)
+    ax.axvline(0, color="#6B6B6B", lw=0.8)
+    n_int = int(sub["n_events"].max())
+    ax.set_title(f"Intact buildings ({n_int} disasters)")
+    ax.set_xlabel("Extra damage reports when the place\nis named (points, 95% CI)")
+    # right: detection on damaged buildings, without and with the place name
+    ax = axes[1]
+    sub = eff[(eff["kind"] == "damaged") & (eff["cond"] == "place")].set_index("method").reindex(methods)
+    ax.plot(100 * sub["rate_none"], ys, ls="none", marker="o", mfc="white", mec="#0072B2", ms=5,
+            label="no place named")
+    ax.plot(100 * sub["rate_cue"], ys, ls="none", marker="o", color="#0072B2", ms=4, label="place named")
+    n_dam = int(sub["n_events"].max())
+    ax.set_title(f"Damaged buildings ({n_dam} disasters)")
+    ax.set_xlabel("Damaged tiles reported\nas damaged (%)")
+    ax.set_xlim(-5, 105)
+    ax.legend(loc="lower left", fontsize=7, handletextpad=0.3)
+    axes[0].set_yticks(ys, [LABELS[m] for m in methods])
     axes[0].invert_yaxis()
-    fig.tight_layout()
     fig.savefig(paths.figures / "fig_cue_effects.png")
     print("figure ->", paths.figures / "fig_cue_effects.png")
 
