@@ -1,0 +1,2 @@
+# Side experiment tiles left out after looking at data/cue/contact_sheet.html:
+# image file name, then the reason after a #.
