@@ -44,6 +44,8 @@ def main():
         ex = json.loads(ex_path.read_text())
         for kind in ("typical", "retake", "failure"):
             for e in ex.get(kind, [])[:2]:
+                if not (paths.images / e["file"]).exists():  # photos not downloaded: upload your own
+                    continue
                 examples.append([str(paths.images / e["file"]), e["category"], "find", cfg["main_retake_cost"]])
 
     def answer(img, obj, scenario, retake_cost):
