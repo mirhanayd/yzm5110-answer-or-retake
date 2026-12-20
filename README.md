@@ -147,7 +147,7 @@ python scripts/run_robustness.py        # GPU
 python scripts/run_latency.py           # GPU
 python scripts/failure_analysis.py
 python scripts/make_tables.py           # tables and figures of the report
-python scripts/demo_app.py --share      # demo (pip install gradio==4.44.1 first)
+python scripts/demo_app.py --share      # demo (pip install "gradio>=5.20,<6" first)
 ```
 
 Every script reads `configs/default.yaml`. A value can be overridden with `--set key=value`, for
