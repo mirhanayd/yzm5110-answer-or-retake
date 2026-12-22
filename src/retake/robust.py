@@ -115,7 +115,7 @@ def evaluate(df: pd.DataFrame, scen_costs: dict, retake_cost: float, gate_tau: d
     for rule in ("regular", "vcd500", "guided_direct", "ipvcd500"):
         if f"ans_{rule}" in df:
             methods[rule] = ("fixed", rule)
-    for name in ("cal_margin_cat", "ours"):
+    for name in ("cal_margin_cat", "ours", "ours_damped"):
         if f"p_{name}" in df:
             methods[name] = ("prob", name)
     clean = df[df["corruption"] == "clean"].set_index("base_qid")

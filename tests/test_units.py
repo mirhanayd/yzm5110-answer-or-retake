@@ -148,6 +148,41 @@ def test_chow_rule():
     assert a.tolist() == [1, 0, 0] and rt.tolist() == [False, False, True]
 
 
+def test_damped_layer_shrinks_but_never_flips():
+    from scipy.optimize import check_grad
+
+    from retake.decision import DAMP_COLS, VARIANTS, _damped_loss, fit_variant
+
+    rng = np.random.default_rng(0)
+    n = 1500
+    q = rng.uniform(0, 1, (n, len(DAMP_COLS)))
+    m = rng.normal(0, 3, n)
+    cat = rng.integers(0, 4, n)
+    z = 1.2 * m * np.exp(-3.0 * q[:, 0])  # only the first flaw makes the margin unreliable
+    df = pd.DataFrame(q, columns=DAMP_COLS).assign(
+        m_clean=m, category_id=cat, image_id=np.arange(n) // 3, label=(rng.uniform(size=n) < 1 / (1 + np.exp(-z))).astype(int))
+    f = fit_variant("ours_damped", VARIANTS["ours_damped"], df, C_grid=(1.0, 10.0), folds=3)
+    assert f.a >= 0 and (f.g >= 0).all()
+    assert f.g[0] > 1.0 and f.g[0] > 2 * f.g[1:].max()
+    # any quality score, also far outside the training range, only moves the logit toward the offset
+    base = df.iloc[:200].copy()
+    base[DAMP_COLS] = 0.0
+    worst = base.copy()
+    worst[DAMP_COLS] = 5.0
+
+    def logit(d):
+        p = f.predict(d)
+        off = f.b0 + np.array([f.b[f.cats.index(c)] for c in d["category_id"]])
+        return np.log(p / (1 - p)) - off
+
+    lo, hi = logit(worst), logit(base)
+    assert np.all(np.abs(lo) <= np.abs(hi) + 1e-9) and np.all(lo * hi >= -1e-9)
+    ci = cat[:50]
+    args = (m[:50], q[:50], ci, df["label"].to_numpy(float)[:50], 4, 0.7)
+    w = rng.uniform(0.1, 1, 1 + len(DAMP_COLS) + 4 + 1)
+    assert check_grad(lambda w, *a: _damped_loss(w, *a)[0], lambda w, *a: _damped_loss(w, *a)[1], w, *args) < 1e-3
+
+
 def test_metrics():
     y = np.array([1, 1, 0, 0])
     ans = np.array([1, 0, 1, 0])

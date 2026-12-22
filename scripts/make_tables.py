@@ -23,6 +23,7 @@ WIDTH = 7.2
 OURS = "ours"
 NAMES = {
     "ours": "Ours: margin + photo quality",
+    "ours_damped": "Ours, quality can only damp",
     "ours_no_interaction": "Ours without margin x quality",
     "ours_no_cat": "Ours without per-object offset",
     "ours_plus_contrast": "Ours + contrast features",

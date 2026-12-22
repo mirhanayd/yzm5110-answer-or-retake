@@ -17,4 +17,4 @@ tifffile
 matplotlib
 tabulate
 pytest
-# demo only, installed separately: gradio==4.44.1 (later versions need huggingface_hub 1.x)
+# demo only, installed separately: gradio>=5.20,<6

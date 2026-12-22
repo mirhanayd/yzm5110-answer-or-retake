@@ -5,8 +5,8 @@ import numpy as np
 import pandas as pd
 
 from . import metrics as M
-from .decision import (MAIN, VARIANTS, available, chow, expected_answer_cost, fit_variant, fixed_decisions,
-                       quality_gate, sigmoid)
+from .decision import (DAMP_COLS, DAMPED, MAIN, VARIANTS, available, chow, expected_answer_cost, fit_variant,
+                       fixed_decisions, quality_gate, sigmoid)
 from .vizwiz import FLAWS, QUALITY_LABELS, dominant_flaw
 
 FIXED_RULES = ["regular", "vcd500", "vcd999", "blankvcd", "guided_direct", "ipvcd500", "gvcd500"]
@@ -133,7 +133,7 @@ def evaluate_split(df: pd.DataFrame, cfg: dict, seed: int, variants: dict = VARI
         summary["calibration"][name] = M.calibration(y, test[f"p_{name}"])
 
     answers_forced = {r: fixed_decisions(test[f"ans_{r}"])[0] for r in fixed if r not in ABSTAINING}
-    for name in ("cal_margin_cat", MAIN):
+    for name in ("cal_margin_cat", DAMPED, MAIN):
         if f"p_{name}" in test:
             answers_forced[name] = (test[f"p_{name}"].to_numpy() >= 0.5).astype(int)
     summary["pope_style"] = pope_style(test, answers_forced)
@@ -190,12 +190,12 @@ def evaluate_split(df: pd.DataFrame, cfg: dict, seed: int, variants: dict = VARI
         for name, cost in main_costs.items():
             S["by_flaw"][name] = {fl: {"n": int((flaws == fl).sum()), "cost": float(cost[flaws == fl].mean())}
                                   for fl in sorted(set(flaws))}
-        # paired bootstrap: ours minus each other method (negative = ours cheaper)
-        if MAIN in main_costs:
-            for name, cost in main_costs.items():
-                if name != MAIN:
-                    S["paired"][name] = M.group_bootstrap_mean_diff(main_costs[MAIN] - cost, groups,
-                                                                    cfg["bootstrap"]["n"], cfg["bootstrap"]["seed"])
+        # paired bootstrap: ours (and its damped form) minus each other method (negative = ours cheaper)
+        for ref, key in ((MAIN, "paired"), (DAMPED, "paired_damped")):
+            if ref in main_costs:
+                S[key] = {name: M.group_bootstrap_mean_diff(main_costs[ref] - cost, groups, cfg["bootstrap"]["n"],
+                                                            cfg["bootstrap"]["seed"])
+                          for name, cost in main_costs.items() if name != ref}
         summary["scenarios"][scen] = S
 
     # forced-choice McNemar tests against the main variant
@@ -203,6 +203,13 @@ def evaluate_split(df: pd.DataFrame, cfg: dict, seed: int, variants: dict = VARI
         ours_correct = (test[f"p_{MAIN}"].to_numpy() >= 0.5).astype(int) == y
         summary["mcnemar"] = {name: M.mcnemar_exact(ours_correct, a == y) for name, a in answers_forced.items()
                               if name != MAIN}
+    if f"p_{DAMPED}" in test:
+        damped_correct = answers_forced[DAMPED] == y
+        summary["mcnemar_damped"] = {name: M.mcnemar_exact(damped_correct, a == y) for name, a in answers_forced.items()
+                                     if name != DAMPED}
+        f = fitted[DAMPED]
+        summary["damped_params"] = {"a": f.a, "b0": f.b0, "g": dict(zip(DAMP_COLS, np.round(f.g, 4).tolist())),
+                                    "median_factor_test": float(np.median(f.damping(test)))}
 
     keep = ["qid", "image_id", "file", "category_id", "category", "label", "neg_type", "area", "max_area",
             "dominant_flaw", "m_clean", "instability"] + [c for c in test.columns if c.startswith(("p_", "ans_", "q_"))]
