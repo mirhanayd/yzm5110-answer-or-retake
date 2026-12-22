@@ -101,6 +101,8 @@ def main_table(sums, cfg, scen):
         for m, v in vals.items():
             row[m] = fmt(np.mean(v), np.std(v)) if len(v) > 1 else (fmt(v[0]) if v else "")
         row["ours_minus_this (95% CI)"] = (f"{pr['mean']:+.3f} [{pr['lo']:+.3f}, {pr['hi']:+.3f}]" if pr else "")
+        pr = S0.get("paired_damped", {}).get(name)
+        row["damped_minus_this (95% CI)"] = (f"{pr['mean']:+.3f} [{pr['lo']:+.3f}, {pr['hi']:+.3f}]" if pr else "")
         rows.append(row)
     return pd.DataFrame(rows)
 
@@ -210,18 +212,19 @@ def fig_by_flaw(sums, scen, out: Path):
 def fig_robustness(rob: pd.DataFrame, scen: str, out: Path):
     sub = rob[rob["scenario"] == scen]
     order = list(dict.fromkeys(sub["corruption"]))
-    methods = [m for m in ("regular", "vcd500", "ipvcd500", "cal_margin_cat", "quality_gate", OURS)
+    methods = [m for m in ("regular", "vcd500", "ipvcd500", "cal_margin_cat", "quality_gate", OURS, "ours_damped")
                if m in set(sub["method"])]
-    marks = {"regular": "x", "vcd500": "D", "ipvcd500": "P", "cal_margin_cat": "s", "quality_gate": "^", OURS: "o"}
+    marks = {"regular": "x", "vcd500": "D", "ipvcd500": "P", "cal_margin_cat": "s", "quality_gate": "^", OURS: "o",
+             "ours_damped": "o"}
     fig, axes, lax = figure_with_legend_row(2, 0.28 * len(order) + 1.0, 0.7)
     for ax, col_name, xlabel in ((axes[0], "cost", "Cost per question"),
                                  (axes[1], "retake_rate", "Share of 'new photo' answers")):
         for j, m in enumerate(methods):
             s = sub[sub["method"] == m].set_index("corruption").reindex(order)
             ys = np.arange(len(order)) + (j - (len(methods) - 1) / 2) * 0.1
-            color = STYLE[OURS][0] if m == OURS else ("#B26200" if m == "quality_gate" else "#6B6B6B")
+            color = STYLE[OURS][0] if m in (OURS, "ours_damped") else ("#B26200" if m == "quality_gate" else "#6B6B6B")
             ax.plot(s[col_name], ys, ls="none", marker=marks[m], color=color, ms=4.5 if m == OURS else 3.5,
-                    label=NAMES[m])
+                    mfc="white" if m == "ours_damped" else color, label=NAMES[m])
         ax.set_xlabel(xlabel)
         ax.margins(x=0.05)
     n = sub.drop_duplicates("corruption").set_index("corruption")["n"]

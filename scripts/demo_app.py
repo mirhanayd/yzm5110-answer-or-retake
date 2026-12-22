@@ -33,7 +33,8 @@ def main():
     seed = cfg["splits"]["seeds"][0]
     with open(paths.eval / f"models_seed{seed}.pkl", "rb") as f:
         saved = pickle.load(f)
-    ours, qmodel = saved["fitted"]["ours"], saved["quality_model"]
+    # the constrained layer: photo quality can shrink the margin but never flip the answer
+    ours, qmodel = saved["fitted"].get("ours_damped", saved["fitted"]["ours"]), saved["quality_model"]
     name_to_id = {name.lower(): cid for cid, name in saved["categories"]}
     lm = load_lm(cfg["model_id"], cfg["dtype"])
     clip = load_clip(cfg["clip_id"], dtype=cfg["dtype"])

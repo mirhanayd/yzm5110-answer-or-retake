@@ -14,3 +14,4 @@
 | Image minus black-image margin    | 0.0333969 | 0.0974132 |   0.328964 | 0.931543 |
 | Text only (black image)           | 0.0249565 | 0.216077  |   0.623096 | 0.710982 |
 | Image only (CLIP)                 | 0.0331203 | 0.153912  |   0.475751 | 0.851793 |
+| Ours, quality can only damp       | 0.0153502 | 0.0715746 |   0.245623 | 0.962526 |

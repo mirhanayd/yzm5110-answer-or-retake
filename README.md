@@ -65,8 +65,8 @@ come with a 95 % interval from a bootstrap over photos.
 
 ## Results
 
-The table gives the mean cost per question over three split seeds. Each test split has 4,690
-questions on 1,481 photos. A retake costs 0.2 and the scenario costs are in
+The table gives the mean cost per question over three split seeds. Each test split has 1,481
+photos with 4,656 to 4,814 questions. A retake costs 0.2 and the scenario costs are in
 `configs/default.yaml`. All tables are in `results/tables/` and the figures in `results/figures/`.
 
 | Method | find | hazard | equal | new photo asked (find) |
@@ -77,6 +77,7 @@ questions on 1,481 photos. A retake costs 0.2 and the scenario costs are in
 | Calibrated margin | 0.073 | 0.066 | 0.085 | 14 % |
 | Calibrated margin + object offset | 0.065 | 0.059 | 0.076 | 13 % |
 | Ours: margin + photo quality | 0.065 | 0.059 | 0.076 | 13 % |
+| Ours, quality can only shrink the margin | 0.065 | 0.059 | 0.076 | 13 % |
 
 Asking for a new photo when the model is unsure and calibrating the margin per object together
 lower the cost of regular decoding by a fifth to a third. The photo-quality inputs add nothing
@@ -93,6 +94,12 @@ Under heavy blur the quality inputs lower the cost a little (0.113 against 0.118
 covered the margin says "no" with confidence. But the quality scores are then far outside their
 training range. Their products with the margin push about half of the answers to a retake and
 17 % to a false "yes". The calibrated margin with object offset answers "no" there.
+
+A constrained form of the layer (`ours_damped`) was added after that result. In it the quality
+scores can only shrink the margin toward zero, so they can never flip an answer. On the covered
+lens its false "yes" share is 0 %. Everywhere else its cost is close to that of the calibrated
+margin with object offset. The demo uses this form. Its fit leaves the margin almost untouched:
+photo quality keeps 94 % to 98 % of it at the median.
 
 One decision takes 298 ms at the median on an NVIDIA L4. Regular decoding takes 262 ms. In a
 sample of 198 "no" questions the object was visible in 9 photos (4.5 %). Seven of them show
@@ -143,7 +150,7 @@ python scripts/run_clip.py              # CLIP features (GPU)
 python scripts/evaluate.py              # quality estimator, decision layer, metrics (CPU)
 python scripts/run_passes.py --tag seeds && python scripts/noise_seeds.py
 python scripts/run_passes.py --tag probes && python scripts/probe_baseline.py
-python scripts/run_robustness.py        # GPU
+python scripts/run_robustness.py        # GPU (--rescore: new decision layer on saved records, CPU)
 python scripts/run_latency.py           # GPU
 python scripts/failure_analysis.py
 python scripts/make_tables.py           # tables and figures of the report
