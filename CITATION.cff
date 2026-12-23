@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this code or its results, please cite it as below."
+type: software
+title: "Answer or Retake: Quality-Aware Object Presence Answers for Photos Taken by Blind Users"
+authors:
+  - family-names: "Aydınlı"
+    given-names: "Yunus Mirhan"
+version: "1.0"
+date-released: 2026-12-23
+license: MIT
+repository-code: "https://github.com/mirhanayd/yzm5110-answer-or-retake"

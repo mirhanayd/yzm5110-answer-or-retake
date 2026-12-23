@@ -1,5 +1,14 @@
 # Answer or retake: object questions on photos taken by blind users
 
+[![Release](https://img.shields.io/github/v/release/mirhanayd/yzm5110-answer-or-retake)](https://github.com/mirhanayd/yzm5110-answer-or-retake/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+![Python 3.10 to 3.13](https://img.shields.io/badge/python-3.10%20to%203.13-blue)
+
+**LLaVA-1.5 answers "yes", "no" or "please take a new photo", whichever has the lowest expected cost.**
+
+[How it works](#how-it-works) · [Results](#results) · [Setup](#setup) · [Running](#running) ·
+[Second setting](#second-setting-place-names-and-disaster-damage) · [Reproducibility](#reproducibility-limits)
+
 Practical project for YZM5110 Multimodal Learning. It builds on my research project,
 [yzm5110-vcd-pope](https://github.com/mirhanayd/yzm5110-vcd-pope). There I reproduced Visual
 Contrastive Decoding (VCD) for LLaVA-1.5 on POPE. Most of its gain came from a shift toward "yes".
@@ -18,6 +27,8 @@ vizwiz.org has 4,229 photos taken by blind people and 100 annotated object categ
 is joined with its VizWiz-QualityIssues labels.
 
 ## How it works
+
+![The photo and the question go to LLaVA-1.5, the photo also goes to CLIP. The decision layer joins the yes-minus-no margin with the quality scores, and a cost rule picks yes, no or a new photo.](docs/pipeline.png)
 
 1. **Question.** Each photo gets POPE-style yes/no questions. The positives are its annotated
    categories. An equal number of absent categories is drawn in turn with the three POPE
@@ -40,10 +51,10 @@ The comparison methods run in the same harness:
 * VCD at two noise levels
 * VCD against a black image
 * a prompt with an "unknown" option
-* guided VCD and IP-VCD (Zhang et al. 2026)
+* guided VCD and IP-VCD ([Zhang et al. 2026](https://doi.org/10.48550/arXiv.2610.16722))
 * a calibrated margin with and without per-object offsets
 * a hand-tuned quality gate
-* perturbation probes in the style of HalluPrism (Prakash et al. 2026)
+* perturbation probes in the style of HalluPrism ([Prakash et al. 2026](https://doi.org/10.48550/arXiv.2608.29193))
 * a text-only control with a black image
 * an image-only CLIP classifier
 
@@ -78,6 +89,8 @@ photos with 4,656 to 4,814 questions. A retake costs 0.2 and the scenario costs 
 | Calibrated margin + object offset | 0.065 | 0.059 | 0.076 | 13 % |
 | Ours: margin + photo quality | 0.065 | 0.059 | 0.076 | 13 % |
 | Ours, quality can only shrink the margin | 0.065 | 0.059 | 0.076 | 13 % |
+
+![Cost per question against the share of requests for a new photo, for the find and hazard costs](results/figures/fig_cost_curves.png)
 
 Asking for a new photo when the model is unsure and calibrating the margin per object together
 lower the cost of regular decoding by a fifth to a third. The photo-quality inputs add nothing
@@ -184,7 +197,7 @@ CLIP features are needed too. They are not included: `run_clip.py` recomputes th
 
 ## Second setting: place names and disaster damage
 
-Chen et al. (2026) showed that naming the place in a request makes multimodal models report
+[Chen et al. (2026)](https://doi.org/10.48550/arXiv.2611.38014) showed that naming the place in a request makes multimodal models report
 damage that is not in a satellite image. The `cue_*.py` scripts test whether a calibration
 against an uninformative grey or noise image removes that prior in LLaVA-1.5. They also run VCD, the
 instruction to use only the image and a CLIP classifier as the image-only answer.
@@ -202,6 +215,8 @@ the place stopped mattering (-4.6 points with the true place, +0.5 with another 
 place). Detection then stayed near 73 %, but false reports without any cue rose from 5 % to 19 %.
 VCD against a grey image or diffusion noise kept the effect (+10.4 and +8.3 points). The CLIP
 classifier, trained on the other disasters, had the lowest balanced error of all (0.151).
+
+![Effect of a place name on damage reports for each method, with 95 % intervals](results/figures/fig_cue_effects.png)
 
 The per-record file of this run is not in the repository: `cue_run.py` writes it again in under
 30 minutes on an L4. Report tables come from `results/cue/`, and
@@ -245,7 +260,20 @@ src/retake/robust.py       corrupted, missing and conflicting inputs
 src/retake/cuebias.py      second setting (satellite damage reports)
 scripts/                   one script per step (see Running)
 notebooks/colab_run.ipynb  the full run on Colab
+docs/pipeline.png          the diagram above
 tests/                     unit tests and an end-to-end run with a tiny model
+```
+
+## Citation
+
+```
+@misc{aydinli2026retake,
+  author = {Yunus Mirhan Aydınlı},
+  title  = {Answer or Retake: Quality-Aware Object Presence Answers for Photos Taken by Blind Users},
+  year   = {2026},
+  note   = {YZM5110 Multimodal Learning, practical project, version 1.0},
+  url    = {https://github.com/mirhanayd/yzm5110-answer-or-retake}
+}
 ```
 
 ## License

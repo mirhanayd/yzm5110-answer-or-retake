@@ -4,9 +4,15 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "retake"
-version = "0.1.0"
+version = "1.0.0"
 description = "Answer or retake: quality-aware object presence answers for photos taken by blind users"
+readme = "README.md"
 requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Yunus Mirhan Aydınlı"}]
+
+[project.urls]
+Repository = "https://github.com/mirhanayd/yzm5110-answer-or-retake"
 
 [tool.setuptools.packages.find]
 where = ["src"]
