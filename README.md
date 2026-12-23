@@ -1,6 +1,6 @@
 # Answer or retake: object questions on photos taken by blind users
 
-[![Release](https://img.shields.io/github/v/release/mirhanayd/yzm5110-answer-or-retake)](https://github.com/mirhanayd/yzm5110-answer-or-retake/releases)
+[![Release v1.0](https://img.shields.io/badge/release-v1.0-brightgreen)](https://github.com/mirhanayd/yzm5110-answer-or-retake/releases/tag/v1.0)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 ![Python 3.10 to 3.13](https://img.shields.io/badge/python-3.10%20to%203.13-blue)
 
