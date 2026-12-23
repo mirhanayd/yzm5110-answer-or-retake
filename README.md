@@ -101,7 +101,7 @@ lens its false "yes" share is 0 %. Everywhere else its cost is close to that of 
 margin with object offset. The demo uses this form. Its fit leaves the margin almost untouched:
 photo quality keeps 94 % to 98 % of it at the median.
 
-One decision takes 298 ms at the median on an NVIDIA L4. Regular decoding takes 262 ms.
+One decision takes 298 ms at the median on an NVIDIA L4. Regular decoding takes 261 ms.
 
 Some "no" labels are wrong. I checked 198 of these questions against their photos and saw the object
 in 19 (9.6 %). Adversarial questions are the worst with 14 of 66. A first check had found only 9.
